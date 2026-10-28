@@ -218,6 +218,7 @@
 .audit-table tbody tr:last-child td { border-bottom: none; }
 .audit-table tbody tr:hover { background: color-mix(in oklab, var(--secondary) 35%, var(--card)); }
 .audit-input { width: 100%; border: 1px solid var(--input); border-radius: 5px; background: var(--card); color: var(--foreground); padding: 8px 10px; font-size: 13px; font-weight: 400; min-height: 36px; }
+.audit-search-input { padding-inline-start: 36px; }
 .audit-badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 4px; padding: 4px 7px; font-size: 11px; font-weight: 500; white-space: nowrap; }
 .audit-badge-neutral { background: var(--secondary); color: var(--muted-foreground); }
 .audit-badge-success { background: var(--audit-success-soft); color: var(--audit-success); }
