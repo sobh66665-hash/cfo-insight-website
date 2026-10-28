@@ -30,7 +30,7 @@ function Account() {
       <div className="mt-5"><Notice>{t.note}</Notice></div>
       <div className="mt-8 grid gap-6 md:grid-cols-3">
         {t.cards.map(([h, empty], i) => {
-          const Icon = icons[i];
+          const Icon = icons[i] ?? FileText;
           return (
             <div key={h} className="rounded-xl border bg-card p-6">
               <h2 className="flex items-center gap-2 text-xl font-semibold"><Icon className="h-5 w-5 text-gold" aria-hidden />{h}</h2>

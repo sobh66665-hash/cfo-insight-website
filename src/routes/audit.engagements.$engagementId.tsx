@@ -11,7 +11,7 @@ import { progress } from '@/lib/audit-model';
 import { auditTabs, isAuditTab, type AuditTab } from '@/lib/audit-tabs';
 
 export const Route = createFileRoute('/audit/engagements/$engagementId')({
-  validateSearch: (search: Record<string, unknown>): { tab: AuditTab } => ({ tab: isAuditTab(search.tab) ? search.tab : 'overview' }),
+  validateSearch: (search: Record<string, unknown>): { tab: AuditTab } => ({ tab: isAuditTab(search['tab']) ? search['tab'] : 'overview' }),
   head: ({ params }) => ({ meta: [{ title: `${params.engagementId === 'atlas' ? 'Atlas Trading Group' : params.engagementId === 'noura' ? 'Noura Healthcare' : params.engagementId === 'meridian' ? 'Meridian Logistics' : params.engagementId === 'cedar' ? 'Cedar Technologies' : 'Engagement'} | CFO Insight Audit` }, { name: 'description', content: 'Synthetic engagement workflow from risk assessment to draft review summary.' }, { property: 'og:title', content: 'CFO Insight Audit Engagement Workflow' }, { property: 'og:description', content: 'Planning, procedures, manual samples, evidence and findings in a session-only prototype.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
   component: EngagementDetail,
 });

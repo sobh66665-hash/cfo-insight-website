@@ -25,12 +25,12 @@ export function samplePlanIssues(plan: SamplingPlan) {
   return issues;
 }
 export function createDemoEngagements(): Engagement[] {
-  return [
+  return ([
     ['atlas', 'Atlas Trading Group', 'AT', 'Trading & distribution', 'External', '2026-11-12', 'In progress'],
     ['noura', 'Noura Healthcare', 'NH', 'Healthcare', 'External', '2026-11-05', 'Ready for review'],
     ['meridian', 'Meridian Logistics', 'ML', 'Transport & logistics', 'Internal', '2026-11-20', 'In progress'],
     ['cedar', 'Cedar Technologies', 'CT', 'Technology', 'External', '2026-12-03', 'Not started'],
-  ].map(([id, client, initials, sector, type, due, status], index) => ({
+  ] as const).map(([id, client, initials, sector, type, due, status], index) => ({
     id, client, initials, sector, type, due, status: status as Status, period: '01 Jan – 30 Sep 2026', team: ['Mariam Adel', 'Omar Hassan', 'Sara Ali'],
     risks: [
       { id: 'R-01', title: 'Revenue recorded before delivery', assertion: 'Cut-off / occurrence', level: 'High', owner: 'Mariam Adel', status: 'In progress' },

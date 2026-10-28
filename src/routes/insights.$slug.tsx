@@ -19,7 +19,7 @@ export const Route = createFileRoute("/insights/$slug")({
           { property: "og:description", content: loaderData.article.en.excerpt },
           { property: "og:type", content: "article" },
         ]
-      : [{ title: "Article unavailable — CFO Insight" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Unavailable — CFO Insight" }, { name: "description", content: "This CFO Insight article is unavailable." }, { property: "og:title", content: "Unavailable — CFO Insight" }, { property: "og:description", content: "This CFO Insight article is unavailable." }, { name: "robots", content: "noindex" }],
   }),
   notFoundComponent: () => (
     <div className="container-page py-24 text-center">

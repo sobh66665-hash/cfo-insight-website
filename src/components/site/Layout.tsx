@@ -188,7 +188,7 @@ export function CtaBand() {
   );
 }
 
-export function FieldError({ id, msg }: { id: string; msg?: string }) {
+export function FieldError({ id, msg }: { id: string; msg?: string | undefined }) {
   if (!msg) return null;
   return <p id={id} className="mt-1.5 text-sm text-destructive">{msg}</p>;
 }
