@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as AuditRouteImport } from './routes/audit'
 import { Route as ClientBriefRouteImport } from './routes/client-brief'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndustriesRouteImport } from './routes/industries'
@@ -19,8 +20,11 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AuditIndexRouteImport } from './routes/audit.index'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
+import { Route as AuditEngagementsIndexRouteImport } from './routes/audit.engagements.index'
+import { Route as AuditEngagementsEngagementIdRouteImport } from './routes/audit.engagements.$engagementId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,6 +39,11 @@ const AboutRoute = AboutRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuditRoute = AuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClientBriefRoute = ClientBriefRouteImport.update({
@@ -72,6 +81,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditIndexRoute = AuditIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuditRoute,
+} as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
   path: '/insights/',
@@ -82,11 +96,23 @@ const InsightsSlugRoute = InsightsSlugRouteImport.update({
   path: '/insights/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditEngagementsIndexRoute = AuditEngagementsIndexRouteImport.update({
+  id: '/engagements/',
+  path: '/engagements/',
+  getParentRoute: () => AuditRoute,
+} as any)
+const AuditEngagementsEngagementIdRoute =
+  AuditEngagementsEngagementIdRouteImport.update({
+    id: '/engagements/$engagementId',
+    path: '/engagements/$engagementId',
+    getParentRoute: () => AuditRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/audit': typeof AuditRouteWithChildren
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -95,7 +121,10 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/audit/': typeof AuditIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/engagements/': typeof AuditEngagementsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -109,13 +138,17 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/audit': typeof AuditIndexRoute
   '/insights': typeof InsightsIndexRoute
+  '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/engagements': typeof AuditEngagementsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/audit': typeof AuditRouteWithChildren
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -124,7 +157,10 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/audit/': typeof AuditIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/engagements/': typeof AuditEngagementsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -132,6 +168,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/audit'
     | '/client-brief'
     | '/contact'
     | '/industries'
@@ -140,7 +177,10 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/insights/$slug'
+    | '/audit/'
     | '/insights/'
+    | '/audit/engagements/$engagementId'
+    | '/audit/engagements/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -154,12 +194,16 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/insights/$slug'
+    | '/audit'
     | '/insights'
+    | '/audit/engagements/$engagementId'
+    | '/audit/engagements'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/account'
+    | '/audit'
     | '/client-brief'
     | '/contact'
     | '/industries'
@@ -168,13 +212,17 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/insights/$slug'
+    | '/audit/'
     | '/insights/'
+    | '/audit/engagements/$engagementId'
+    | '/audit/engagements/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
+  AuditRoute: typeof AuditRouteWithChildren
   ClientBriefRoute: typeof ClientBriefRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
@@ -207,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audit': {
+      id: '/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof AuditRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/client-brief': {
@@ -258,6 +313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit/': {
+      id: '/audit/'
+      path: '/'
+      fullPath: '/audit/'
+      preLoaderRoute: typeof AuditIndexRouteImport
+      parentRoute: typeof AuditRoute
+    }
     '/insights/': {
       id: '/insights/'
       path: '/insights'
@@ -272,13 +334,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit/engagements/': {
+      id: '/audit/engagements/'
+      path: '/engagements'
+      fullPath: '/audit/engagements/'
+      preLoaderRoute: typeof AuditEngagementsIndexRouteImport
+      parentRoute: typeof AuditRoute
+    }
+    '/audit/engagements/$engagementId': {
+      id: '/audit/engagements/$engagementId'
+      path: '/engagements/$engagementId'
+      fullPath: '/audit/engagements/$engagementId'
+      preLoaderRoute: typeof AuditEngagementsEngagementIdRouteImport
+      parentRoute: typeof AuditRoute
+    }
   }
 }
+
+interface AuditRouteChildren {
+  AuditIndexRoute: typeof AuditIndexRoute
+  AuditEngagementsEngagementIdRoute: typeof AuditEngagementsEngagementIdRoute
+  AuditEngagementsIndexRoute: typeof AuditEngagementsIndexRoute
+}
+
+const AuditRouteChildren: AuditRouteChildren = {
+  AuditIndexRoute: AuditIndexRoute,
+  AuditEngagementsEngagementIdRoute: AuditEngagementsEngagementIdRoute,
+  AuditEngagementsIndexRoute: AuditEngagementsIndexRoute,
+}
+
+const AuditRouteWithChildren = AuditRoute._addFileChildren(AuditRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
+  AuditRoute: AuditRouteWithChildren,
   ClientBriefRoute: ClientBriefRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,

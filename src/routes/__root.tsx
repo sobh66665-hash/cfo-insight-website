@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -119,16 +120,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isAuditWorkspace = useRouterState({ select: state => state.location.pathname.startsWith('/audit') });
 
   return (
     <QueryClientProvider client={queryClient}>
       <LangProvider>
         <div className="flex min-h-screen flex-col">
-          <SiteHeader />
+          {!isAuditWorkspace && <SiteHeader />}
           <main id="main" className="flex-1">
             <Outlet />
           </main>
-          <SiteFooter />
+          {!isAuditWorkspace && <SiteFooter />}
         </div>
         <Toaster position="top-center" />
       </LangProvider>

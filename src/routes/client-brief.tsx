@@ -55,7 +55,9 @@ function Brief() {
 
   function advance(e: React.FormEvent) {
     e.preventDefault();
-    const r = schemas[step].safeParse(data);
+    const schema = schemas[step];
+    if (!schema) return;
+    const r = schema.safeParse(data);
     if (!r.success) { setErrors(fieldErrors(r.error)); return; }
     setErrors({});
     if (step < 2) setStep(step + 1);
@@ -88,30 +90,30 @@ function Brief() {
         <form noValidate onSubmit={advance} className="mt-8 space-y-5">
           {step === 0 && (
             <>
-              <div>{label("companyName", t.companyName)}<input id="companyName" className="field" value={val("companyName")} onChange={(e) => set("companyName", e.target.value)} {...aria("companyName")} /><FieldError id="companyName-e" msg={errors.companyName} /></div>
-              <div>{label("industry", t.industry)}<input id="industry" className="field" value={val("industry")} onChange={(e) => set("industry", e.target.value)} {...aria("industry")} /><FieldError id="industry-e" msg={errors.industry} /></div>
+              <div>{label("companyName", t.companyName)}<input id="companyName" className="field" value={val("companyName")} onChange={(e) => set("companyName", e.target.value)} {...aria("companyName")} /><FieldError id="companyName-e" msg={errors['companyName']} /></div>
+              <div>{label("industry", t.industry)}<input id="industry" className="field" value={val("industry")} onChange={(e) => set("industry", e.target.value)} {...aria("industry")} /><FieldError id="industry-e" msg={errors['industry']} /></div>
               <div>{label("annualRevenueRange", t.annualRevenueRange)}
                 <select id="annualRevenueRange" className="field" value={val("annualRevenueRange")} onChange={(e) => set("annualRevenueRange", e.target.value)} {...aria("annualRevenueRange")}>
                   <option value="">{t.select}</option>
                   {revenueRanges.map((r) => <option key={r} value={r}>{t.revenue[r]}</option>)}
-                </select><FieldError id="annualRevenueRange-e" msg={errors.annualRevenueRange} /></div>
+                </select><FieldError id="annualRevenueRange-e" msg={errors['annualRevenueRange']} /></div>
             </>
           )}
           {step === 1 && (
             <>
-              <div>{label("primaryFinancialGoals", t.primaryFinancialGoals)}<textarea id="primaryFinancialGoals" rows={4} className="field" value={val("primaryFinancialGoals")} onChange={(e) => set("primaryFinancialGoals", e.target.value)} {...aria("primaryFinancialGoals")} /><FieldError id="primaryFinancialGoals-e" msg={errors.primaryFinancialGoals} /></div>
-              <div>{label("currentFinancialChallenges", t.currentFinancialChallenges)}<textarea id="currentFinancialChallenges" rows={4} className="field" value={val("currentFinancialChallenges")} onChange={(e) => set("currentFinancialChallenges", e.target.value)} {...aria("currentFinancialChallenges")} /><FieldError id="currentFinancialChallenges-e" msg={errors.currentFinancialChallenges} /></div>
+              <div>{label("primaryFinancialGoals", t.primaryFinancialGoals)}<textarea id="primaryFinancialGoals" rows={4} className="field" value={val("primaryFinancialGoals")} onChange={(e) => set("primaryFinancialGoals", e.target.value)} {...aria("primaryFinancialGoals")} /><FieldError id="primaryFinancialGoals-e" msg={errors['primaryFinancialGoals']} /></div>
+              <div>{label("currentFinancialChallenges", t.currentFinancialChallenges)}<textarea id="currentFinancialChallenges" rows={4} className="field" value={val("currentFinancialChallenges")} onChange={(e) => set("currentFinancialChallenges", e.target.value)} {...aria("currentFinancialChallenges")} /><FieldError id="currentFinancialChallenges-e" msg={errors['currentFinancialChallenges']} /></div>
             </>
           )}
           {step === 2 && (
             <>
-              <div>{label("taxJurisdiction", t.taxJurisdiction)}<input id="taxJurisdiction" placeholder={t.taxHint} className="field" value={val("taxJurisdiction")} onChange={(e) => set("taxJurisdiction", e.target.value)} {...aria("taxJurisdiction")} /><FieldError id="taxJurisdiction-e" msg={errors.taxJurisdiction} /></div>
+              <div>{label("taxJurisdiction", t.taxJurisdiction)}<input id="taxJurisdiction" placeholder={t.taxHint} className="field" value={val("taxJurisdiction")} onChange={(e) => set("taxJurisdiction", e.target.value)} {...aria("taxJurisdiction")} /><FieldError id="taxJurisdiction-e" msg={errors['taxJurisdiction']} /></div>
               <div>
                 <label className="flex items-start gap-3 text-sm">
-                  <input type="checkbox" className="mt-1 h-4 w-4" checked={data.consent === true} onChange={(e) => set("consent", e.target.checked)} {...aria("consent")} />
+                  <input type="checkbox" className="mt-1 h-4 w-4" checked={data['consent'] === true} onChange={(e) => set("consent", e.target.checked)} {...aria("consent")} />
                   <span>{t.consent}</span>
                 </label>
-                <FieldError id="consent-e" msg={errors.consent} />
+                <FieldError id="consent-e" msg={errors['consent']} />
               </div>
             </>
           )}

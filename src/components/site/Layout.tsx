@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X, Languages } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { common, useLang, useT } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 
 const navItems = [
   { to: "/", key: "home" },
@@ -72,6 +73,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
+          <Button asChild variant="outline" size="sm"><Link to="/audit">{t.nav.home === "Home" ? "Audit workspace" : "مساحة التدقيق"}</Link></Button>
           <LangSwitch />
           <Link to="/login" className="btn btn-outline !py-2 text-sm">{t.login}</Link>
           <Link to="/client-brief" className="btn btn-navy !py-2 text-sm">{t.brief}</Link>
@@ -102,6 +104,7 @@ export function SiteHeader() {
               <Link to="/login" onClick={() => setOpen(false)} className="btn btn-outline flex-1">{t.login}</Link>
             </li>
             <li className="mt-2"><LangSwitch /></li>
+            <li><Button asChild variant="outline" className="mt-2"><Link to="/audit" onClick={() => setOpen(false)}>{t.nav.home === "Home" ? "Audit workspace" : "مساحة التدقيق"}</Link></Button></li>
           </ul>
         </nav>
       )}
@@ -185,7 +188,7 @@ export function CtaBand() {
   );
 }
 
-export function FieldError({ id, msg }: { id: string; msg?: string }) {
+export function FieldError({ id, msg }: { id: string; msg?: string | undefined }) {
   if (!msg) return null;
   return <p id={id} className="mt-1.5 text-sm text-destructive">{msg}</p>;
 }

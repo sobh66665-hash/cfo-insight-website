@@ -46,7 +46,7 @@ function Industries() {
       <PageHero eyebrow={t.eyebrow} title={t.title} />
       <section className="container-page grid gap-6 py-16 md:grid-cols-2">
         {t.groups.map(([h, b, items], i) => {
-          const Icon = icons[i];
+          const Icon = icons[i] ?? Building2;
           return (
             <article key={h as string} className="rounded-xl border bg-card p-8 shadow-soft">
               <Icon className="h-7 w-7 text-gold" aria-hidden />

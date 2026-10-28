@@ -38,8 +38,8 @@ function Login() {
         <h1 className="text-3xl font-semibold">{t.title}</h1>
         <div className="mt-4"><Notice>{t.note}</Notice></div>
         <form noValidate onSubmit={onSubmit} className="mt-6 space-y-4">
-          <div><label htmlFor="email" className="mb-1.5 block text-sm font-medium">{t.email}</label><input id="email" name="email" type="email" autoComplete="email" className="field" aria-invalid={!!errors.email} aria-describedby="email-e" /><FieldError id="email-e" msg={errors.email} /></div>
-          <div><label htmlFor="password" className="mb-1.5 block text-sm font-medium">{t.password}</label><input id="password" name="password" type="password" autoComplete="current-password" className="field" aria-invalid={!!errors.password} aria-describedby="password-e" /><FieldError id="password-e" msg={errors.password} /></div>
+          <div><label htmlFor="email" className="mb-1.5 block text-sm font-medium">{t.email}</label><input id="email" name="email" type="email" autoComplete="email" className="field" aria-invalid={!!errors['email']} aria-describedby="email-e" /><FieldError id="email-e" msg={errors['email']} /></div>
+          <div><label htmlFor="password" className="mb-1.5 block text-sm font-medium">{t.password}</label><input id="password" name="password" type="password" autoComplete="current-password" className="field" aria-invalid={!!errors['password']} aria-describedby="password-e" /><FieldError id="password-e" msg={errors['password']} /></div>
           <button className="btn btn-navy w-full">{t.submit}</button>
           {tried && <p role="status" className="text-sm text-muted-foreground">{t.off}</p>}
         </form>

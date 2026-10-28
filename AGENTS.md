@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the audit product under `/audit` with its own scoped shell and CSS tokens; the advisory pages must remain intact.
+- Keep synthetic audit state in the audit layout's React provider, never browser storage or a backend, so navigation retains edits and reload discards them.
+- Derive dashboard and draft-report counts from the shared engagement model so workflow changes stay consistent across views.
+- Use a manual reviewer-determined sampling worksheet, not an implied statistical calculator, to avoid unsupported sample-size conclusions.
