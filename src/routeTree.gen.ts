@@ -24,6 +24,7 @@ import { Route as AuditIndexRouteImport } from './routes/audit.index'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as AuditEngagementsIndexRouteImport } from './routes/audit.engagements.index'
+import { Route as AuditEngagementsEngagementIdRouteImport } from './routes/audit.engagements.$engagementId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +101,12 @@ const AuditEngagementsIndexRoute = AuditEngagementsIndexRouteImport.update({
   path: '/engagements/',
   getParentRoute: () => AuditRoute,
 } as any)
+const AuditEngagementsEngagementIdRoute =
+  AuditEngagementsEngagementIdRouteImport.update({
+    id: '/engagements/$engagementId',
+    path: '/engagements/$engagementId',
+    getParentRoute: () => AuditRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit/': typeof AuditIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
   '/audit/engagements/': typeof AuditEngagementsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -132,6 +140,7 @@ export interface FileRoutesByTo {
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit': typeof AuditIndexRoute
   '/insights': typeof InsightsIndexRoute
+  '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
   '/audit/engagements': typeof AuditEngagementsIndexRoute
 }
 export interface FileRoutesById {
@@ -150,6 +159,7 @@ export interface FileRoutesById {
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit/': typeof AuditIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
   '/audit/engagements/': typeof AuditEngagementsIndexRoute
 }
 export interface FileRouteTypes {
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/insights/$slug'
     | '/audit/'
     | '/insights/'
+    | '/audit/engagements/$engagementId'
     | '/audit/engagements/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/insights/$slug'
     | '/audit'
     | '/insights'
+    | '/audit/engagements/$engagementId'
     | '/audit/engagements'
   id:
     | '__root__'
@@ -202,6 +214,7 @@ export interface FileRouteTypes {
     | '/insights/$slug'
     | '/audit/'
     | '/insights/'
+    | '/audit/engagements/$engagementId'
     | '/audit/engagements/'
   fileRoutesById: FileRoutesById
 }
@@ -328,16 +341,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuditEngagementsIndexRouteImport
       parentRoute: typeof AuditRoute
     }
+    '/audit/engagements/$engagementId': {
+      id: '/audit/engagements/$engagementId'
+      path: '/engagements/$engagementId'
+      fullPath: '/audit/engagements/$engagementId'
+      preLoaderRoute: typeof AuditEngagementsEngagementIdRouteImport
+      parentRoute: typeof AuditRoute
+    }
   }
 }
 
 interface AuditRouteChildren {
   AuditIndexRoute: typeof AuditIndexRoute
+  AuditEngagementsEngagementIdRoute: typeof AuditEngagementsEngagementIdRoute
   AuditEngagementsIndexRoute: typeof AuditEngagementsIndexRoute
 }
 
 const AuditRouteChildren: AuditRouteChildren = {
   AuditIndexRoute: AuditIndexRoute,
+  AuditEngagementsEngagementIdRoute: AuditEngagementsEngagementIdRoute,
   AuditEngagementsIndexRoute: AuditEngagementsIndexRoute,
 }
 
