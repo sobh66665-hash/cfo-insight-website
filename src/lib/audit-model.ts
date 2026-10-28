@@ -7,7 +7,7 @@ export type Workpaper = { id: string; title: string; procedureId: string; prepar
 export type ReviewNote = { id: string; text: string; owner: string; resolved: boolean };
 export type Sample = { id: string; outcome: string; note: string };
 export type SamplingPlan = { population: string; populationSize: number; confidence: number; tolerableError: number; expectedError: number; method: string; size: number; rationale: string };
-export type Engagement = { id: string; client: string; initials: string; sector: string; type: string; period: string; due: string; status: Status; team: string[]; risks: Risk[]; procedures: Procedure[]; findings: Finding[]; workpapers: Workpaper[]; reviews: ReviewNote[]; requests: { title: string; due: string; received: boolean }[]; samples: Sample[]; plan: SamplingPlan };
+export type Engagement = { id: string; client: string; name?: string; initials: string; sector: string; type: string; period: string; due: string; status: Status; team: string[]; risks: Risk[]; procedures: Procedure[]; findings: Finding[]; workpapers: Workpaper[]; reviews: ReviewNote[]; requests: { title: string; due: string; received: boolean }[]; samples: Sample[]; plan: SamplingPlan };
 export const DEMO_DATE = '2026-10-28';
 export const populations = ['Revenue invoices', 'Purchase invoices', 'Payroll entries'];
 export const transactions = populations.flatMap((population, group) => Array.from({ length: 12 }, (_, i) => ({ id: `${['REV', 'PUR', 'PAY'][group]}-${1001 + i}`, population, date: `2026-09-${String(i + 10).padStart(2, '0')}`, counterparty: ['Demo customer A', 'Demo customer B', 'Demo customer C'][i % 3], amount: 1250 + i * 735 + group * 250 })));
@@ -50,4 +50,32 @@ export function createDemoEngagements(): Engagement[] {
     requests: [{ title: 'September delivery confirmations', due: '2026-10-25', received: false }, { title: 'Inventory ageing schedule', due: '2026-10-27', received: false }, { title: 'Supplier statements', due: '2026-11-01', received: index === 1 }],
     samples: [], plan: { population: 'Revenue invoices', populationSize: 12, confidence: 95, tolerableError: 5, expectedError: 1, method: 'Judgmental', size: 3, rationale: 'Demo reviewer selection focused on period-end items.' },
   }));
+}
+export type NewEngagementInput = { client: string; sector: string; name: string; type: 'External' | 'Internal' | ''; start: string; end: string; lead: string; team: string; status: Status };
+export type NewEngagementErrors = Partial<Record<keyof NewEngagementInput, { en: string; ar: string }>>;
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+export function validateNewEngagement(input: NewEngagementInput): NewEngagementErrors {
+  const errors: NewEngagementErrors = {};
+  if (input.client.trim().length < 2) errors.client = { en: 'Enter or select a client (2+ characters).', ar: 'أدخل أو اختر عميلاً (حرفان على الأقل).' };
+  if (input.client.trim().length > 120) errors.client = { en: 'Client name must be 120 characters or fewer.', ar: 'يجب ألا يتجاوز اسم العميل 120 حرفاً.' };
+  if (input.name.trim().length < 3 || input.name.trim().length > 150) errors.name = { en: 'Engagement name must be 3–150 characters.', ar: 'يجب أن يكون اسم المهمة بين 3 و150 حرفاً.' };
+  if (input.type !== 'External' && input.type !== 'Internal') errors.type = { en: 'Choose internal or external audit.', ar: 'اختر تدقيقاً داخلياً أو خارجياً.' };
+  if (!isoDate.test(input.start)) errors.start = { en: 'Select the fiscal period start date.', ar: 'اختر تاريخ بداية الفترة المالية.' };
+  if (!isoDate.test(input.end)) errors.end = { en: 'Select the fiscal period end date.', ar: 'اختر تاريخ نهاية الفترة المالية.' };
+  else if (isoDate.test(input.start) && input.end <= input.start) errors.end = { en: 'Period end must be after the period start.', ar: 'يجب أن تكون نهاية الفترة بعد بدايتها.' };
+  if (input.lead.trim().length < 2 || input.lead.trim().length > 80) errors.lead = { en: 'Enter the engagement lead (2–80 characters).', ar: 'أدخل قائد المهمة (2–80 حرفاً).' };
+  if (teamMembers(input.team).some(m => m.length > 80) || teamMembers(input.team).length > 15) errors.team = { en: 'Up to 15 team members, 80 characters each.', ar: 'حتى 15 عضواً، 80 حرفاً لكل اسم.' };
+  return errors;
+}
+export function teamMembers(team: string) { return team.split(/[,،\n]/).map(m => m.trim()).filter(Boolean); }
+function formatDate(iso: string) { const [y, m, d] = iso.split('-'); const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return `${d} ${months[Number(m) - 1]} ${y}`; }
+export function createEngagement(input: NewEngagementInput, existingIds: string[]): Engagement {
+  const client = input.client.trim();
+  const base = client.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'engagement';
+  let id = base; let n = 2; while (existingIds.includes(id)) id = `${base}-${n++}`;
+  const words = client.split(/\s+/).filter(Boolean);
+  const initials = (words.length > 1 ? `${words[0]![0]}${words[1]![0]}` : client.slice(0, 2)).toUpperCase();
+  const lead = input.lead.trim();
+  const team = [lead, ...teamMembers(input.team).filter(m => m !== lead)];
+  return { id, client, name: input.name.trim(), initials, sector: input.sector.trim() || 'Not specified', type: input.type || 'External', period: `${formatDate(input.start)} – ${formatDate(input.end)}`, due: input.end, status: input.status, team, risks: [], procedures: [], findings: [], workpapers: [], reviews: [], requests: [], samples: [], plan: { population: 'Revenue invoices', populationSize: 12, confidence: 95, tolerableError: 5, expectedError: 1, method: 'Judgmental', size: 3, rationale: '' } };
 }
