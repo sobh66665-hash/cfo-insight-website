@@ -20,8 +20,10 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AuditIndexRouteImport } from './routes/audit.index'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
+import { Route as AuditEngagementsIndexRouteImport } from './routes/audit.engagements.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -78,6 +80,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditIndexRoute = AuditIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuditRoute,
+} as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
   path: '/insights/',
@@ -88,12 +95,17 @@ const InsightsSlugRoute = InsightsSlugRouteImport.update({
   path: '/insights/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditEngagementsIndexRoute = AuditEngagementsIndexRouteImport.update({
+  id: '/engagements/',
+  path: '/engagements/',
+  getParentRoute: () => AuditRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
-  '/audit': typeof AuditRoute
+  '/audit': typeof AuditRouteWithChildren
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -102,13 +114,14 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/audit/': typeof AuditIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/audit/engagements/': typeof AuditEngagementsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
-  '/audit': typeof AuditRoute
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -117,14 +130,16 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/audit': typeof AuditIndexRoute
   '/insights': typeof InsightsIndexRoute
+  '/audit/engagements': typeof AuditEngagementsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
-  '/audit': typeof AuditRoute
+  '/audit': typeof AuditRouteWithChildren
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -133,7 +148,9 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/audit/': typeof AuditIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/audit/engagements/': typeof AuditEngagementsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -150,13 +167,14 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/insights/$slug'
+    | '/audit/'
     | '/insights/'
+    | '/audit/engagements/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/account'
-    | '/audit'
     | '/client-brief'
     | '/contact'
     | '/industries'
@@ -165,7 +183,9 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/insights/$slug'
+    | '/audit'
     | '/insights'
+    | '/audit/engagements'
   id:
     | '__root__'
     | '/'
@@ -180,14 +200,16 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/insights/$slug'
+    | '/audit/'
     | '/insights/'
+    | '/audit/engagements/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
-  AuditRoute: typeof AuditRoute
+  AuditRoute: typeof AuditRouteWithChildren
   ClientBriefRoute: typeof ClientBriefRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
@@ -278,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit/': {
+      id: '/audit/'
+      path: '/'
+      fullPath: '/audit/'
+      preLoaderRoute: typeof AuditIndexRouteImport
+      parentRoute: typeof AuditRoute
+    }
     '/insights/': {
       id: '/insights/'
       path: '/insights'
@@ -292,14 +321,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit/engagements/': {
+      id: '/audit/engagements/'
+      path: '/engagements'
+      fullPath: '/audit/engagements/'
+      preLoaderRoute: typeof AuditEngagementsIndexRouteImport
+      parentRoute: typeof AuditRoute
+    }
   }
 }
+
+interface AuditRouteChildren {
+  AuditIndexRoute: typeof AuditIndexRoute
+  AuditEngagementsIndexRoute: typeof AuditEngagementsIndexRoute
+}
+
+const AuditRouteChildren: AuditRouteChildren = {
+  AuditIndexRoute: AuditIndexRoute,
+  AuditEngagementsIndexRoute: AuditEngagementsIndexRoute,
+}
+
+const AuditRouteWithChildren = AuditRoute._addFileChildren(AuditRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
-  AuditRoute: AuditRoute,
+  AuditRoute: AuditRouteWithChildren,
   ClientBriefRoute: ClientBriefRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
