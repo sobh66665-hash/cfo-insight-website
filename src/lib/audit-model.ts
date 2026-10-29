@@ -24,6 +24,14 @@ export function samplePlanIssues(plan: SamplingPlan) {
   if (plan.tolerableError <= 0 || plan.tolerableError > 100 || plan.expectedError < 0 || plan.expectedError >= plan.tolerableError) issues.push('Expected error must be below tolerable error; use percentages from 0 to 100.');
   return issues;
 }
+export const sampleOutcomes = ['Not tested', 'Pass', 'Exception', 'Unable to test', 'Not applicable'] as const;
+export const reasonRequiredOutcomes = ['Unable to test', 'Not applicable'];
+/** Returns true when a sample result needs a reason that is missing. */
+export function sampleNeedsReason(s: Sample) { return reasonRequiredOutcomes.includes(s.outcome) && !s.note.trim(); }
+/** Only an explicit Pass counts as passed; Unable to test is never a pass. */
+export function passedSamples(samples: Sample[]) { return samples.filter(s => s.outcome === 'Pass').length; }
+export const MOCK_ITEMS_PER_POPULATION = 12;
+export function populationMismatch(plan: SamplingPlan) { return plan.populationSize !== MOCK_ITEMS_PER_POPULATION; }
 export function createDemoEngagements(): Engagement[] {
   return ([
     ['atlas', 'Atlas Trading Group', 'AT', 'Trading & distribution', 'External', '2026-11-12', 'In progress'],
