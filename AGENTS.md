@@ -14,3 +14,4 @@
 - Derive dashboard and draft-report counts from the shared engagement model so workflow changes stay consistent across views.
 - Use a manual reviewer-determined sampling worksheet, not an implied statistical calculator, to avoid unsupported sample-size conclusions.
 - Keep the Business X-Ray offer in its own advisory route with shared bilingual copy and a reusable discovery teaser; reuse the existing enquiry routes without adding submission handling.
+- Business X-Ray AI selects a strict approved-answer topic; render only existing bilingual page text, never generated advice. Keep questions ephemeral and persist only server-private availability/throttle state to prevent repeated blocked AI calls.

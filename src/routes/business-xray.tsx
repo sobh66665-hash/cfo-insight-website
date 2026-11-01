@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { businessXray } from "@/lib/business-xray";
 import { useLang, useT } from "@/lib/i18n";
+import { BusinessXrayHelper } from "@/components/site/BusinessXrayHelper";
 
 export const Route = createFileRoute("/business-xray")({
   head: () => ({
@@ -125,6 +126,8 @@ function BusinessXrayPage() {
           </Accordion>
         </div>
       </section>
+
+      <BusinessXrayHelper />
 
       <section className="border-t bg-secondary">
         <div className="container-page py-14">
