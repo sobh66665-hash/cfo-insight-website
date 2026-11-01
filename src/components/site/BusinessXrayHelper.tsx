@@ -47,7 +47,10 @@ export function BusinessXrayHelper() {
       let completed = false;
       while (true) {
         const chunk = await reader.read();
-        if (controller.signal.aborted) { await reader.cancel(); return; }
+        if (controller.signal.aborted) {
+          await reader.cancel();
+          return;
+        }
         buffer += decoder.decode(chunk.value, { stream: !chunk.done });
         const lines = buffer.split("\n");
         buffer = lines.pop() ?? "";
@@ -106,11 +109,15 @@ export function BusinessXrayHelper() {
             <div className="mt-3 flex items-center justify-between gap-3">
               <span className="text-xs text-muted-foreground">{question.length}/600</span>
               {pending ? (
-                <Button type="button" variant="outline" onClick={() => {
-                  abort.current?.abort();
-                  setPending(false);
-                  setError(t.stopped);
-                }}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    abort.current?.abort();
+                    setPending(false);
+                    setError(t.stopped);
+                  }}
+                >
                   <Square aria-hidden />
                   {t.stop}
                 </Button>
