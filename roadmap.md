@@ -9,3 +9,8 @@
 - [x] Add bilingual offer page with scope, deliverables, process, boundaries and FAQ.
 - [x] Add navigation, home and services links without touching audit.
 - [x] Verify navigation, preview-only enquiry flow, English/Arabic and mobile layout.
+
+# Business X-Ray question helper
+- [ ] Add approved-content-only AI answer selection and bilingual on-page question form.
+- [ ] Keep visitor questions unsaved; send unsupported questions to the existing Contact form.
+- [ ] Verify live AI answers, handoff, errors and English/Arabic display without altering audit.
