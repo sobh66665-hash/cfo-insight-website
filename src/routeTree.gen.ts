@@ -24,6 +24,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuditIndexRouteImport } from './routes/audit.index'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
+import { Route as ApiPublicBusinessXrayHelperRouteImport } from './routes/api.public.business-xray-helper'
 import { Route as AuditEngagementsIndexRouteImport } from './routes/audit.engagements.index'
 import { Route as AuditEngagementsEngagementIdRouteImport } from './routes/audit.engagements.$engagementId'
 
@@ -102,6 +103,12 @@ const InsightsSlugRoute = InsightsSlugRouteImport.update({
   path: '/insights/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBusinessXrayHelperRoute =
+  ApiPublicBusinessXrayHelperRouteImport.update({
+    id: '/api/public/business-xray-helper',
+    path: '/api/public/business-xray-helper',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuditEngagementsIndexRoute = AuditEngagementsIndexRouteImport.update({
   id: '/engagements/',
   path: '/engagements/',
@@ -130,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit/': typeof AuditIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
   '/audit/engagements/': typeof AuditEngagementsIndexRoute
 }
@@ -148,6 +156,7 @@ export interface FileRoutesByTo {
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit': typeof AuditIndexRoute
   '/insights': typeof InsightsIndexRoute
+  '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
   '/audit/engagements': typeof AuditEngagementsIndexRoute
 }
@@ -168,6 +177,7 @@ export interface FileRoutesById {
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit/': typeof AuditIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
   '/audit/engagements/': typeof AuditEngagementsIndexRoute
 }
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/insights/$slug'
     | '/audit/'
     | '/insights/'
+    | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
     | '/audit/engagements/'
   fileRoutesByTo: FileRoutesByTo
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/insights/$slug'
     | '/audit'
     | '/insights'
+    | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
     | '/audit/engagements'
   id:
@@ -226,6 +238,7 @@ export interface FileRouteTypes {
     | '/insights/$slug'
     | '/audit/'
     | '/insights/'
+    | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
     | '/audit/engagements/'
   fileRoutesById: FileRoutesById
@@ -245,6 +258,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
+  ApiPublicBusinessXrayHelperRoute: typeof ApiPublicBusinessXrayHelperRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -354,6 +368,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/business-xray-helper': {
+      id: '/api/public/business-xray-helper'
+      path: '/api/public/business-xray-helper'
+      fullPath: '/api/public/business-xray-helper'
+      preLoaderRoute: typeof ApiPublicBusinessXrayHelperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/audit/engagements/': {
       id: '/audit/engagements/'
       path: '/engagements'
@@ -400,6 +421,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   InsightsIndexRoute: InsightsIndexRoute,
+  ApiPublicBusinessXrayHelperRoute: ApiPublicBusinessXrayHelperRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
