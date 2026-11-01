@@ -35,6 +35,7 @@ export function BusinessXrayHelper() {
         body: JSON.stringify(input.data),
         signal: controller.signal,
       });
+      if (controller.signal.aborted) return;
       if (!response.ok) {
         const body = await response.json();
         throw new Error(typeof body.error === "string" ? body.error : t.error);
@@ -46,6 +47,7 @@ export function BusinessXrayHelper() {
       let completed = false;
       while (true) {
         const chunk = await reader.read();
+        if (controller.signal.aborted) { await reader.cancel(); return; }
         buffer += decoder.decode(chunk.value, { stream: !chunk.done });
         const lines = buffer.split("\n");
         buffer = lines.pop() ?? "";
@@ -71,8 +73,10 @@ export function BusinessXrayHelper() {
             : t.error,
       );
     } finally {
-      setPending(false);
-      abort.current = null;
+      if (abort.current === controller) {
+        setPending(false);
+        abort.current = null;
+      }
     }
   }
 
@@ -102,7 +106,11 @@ export function BusinessXrayHelper() {
             <div className="mt-3 flex items-center justify-between gap-3">
               <span className="text-xs text-muted-foreground">{question.length}/600</span>
               {pending ? (
-                <Button type="button" variant="outline" onClick={() => abort.current?.abort()}>
+                <Button type="button" variant="outline" onClick={() => {
+                  abort.current?.abort();
+                  setPending(false);
+                  setError(t.stopped);
+                }}>
                   <Square aria-hidden />
                   {t.stop}
                 </Button>

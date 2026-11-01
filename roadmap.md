@@ -11,6 +11,6 @@
 - [x] Verify navigation, preview-only enquiry flow, English/Arabic and mobile layout.
 
 # Business X-Ray question helper
-- [ ] Add approved-content-only AI answer selection and bilingual on-page question form.
-- [ ] Keep visitor questions unsaved; send unsupported questions to the existing Contact form.
-- [ ] Verify live AI answers, handoff, errors and English/Arabic display without altering audit.
+- [x] Add approved-content-only AI answer selection and bilingual on-page question form.
+- [x] Keep visitor questions unsaved; send unsupported questions to the existing Contact form.
+- [x] Verify live AI answers, handoff, errors and English/Arabic display without altering audit.
