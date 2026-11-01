@@ -38,6 +38,16 @@ export const businessXray = {
       ["30/60/90-day improvement roadmap", "Prioritized actions with proposed owners and measurable indicators, agreed with leadership."],
       ["Management readout", "A human-led discussion of findings, priorities and next steps."],
     ],
+    roadmapExampleTitle: "30/60/90-day roadmap — synthetic example",
+    roadmapExampleNotice: "Illustrative only: a fictional SME, not a client case or a recommendation for your business. These are proposed actions and tracking measures, not promised results. Timing, owners, baselines and any targets require agreement with leadership and professional human review.",
+    roadmapActionLabel: "Proposed action",
+    roadmapOwnerLabel: "Proposed owner",
+    roadmapIndicatorLabel: "Measurable indicators",
+    roadmapExample: [
+      { period: "Days 1–30", title: "Establish cash visibility", action: "Map cash-reporting inputs and prepare a weekly cash forecast using synthetic records; document missing inputs and assumptions.", owner: "Finance lead", indicator: "Count of weekly forecasts prepared; percentage of required inputs documented; count of unresolved data gaps. Establish the baseline before setting targets." },
+      { period: "Days 31–60", title: "Clarify a critical handoff", action: "Map the invoice-to-collection process, assign handoff responsibilities and trial an approval checklist in the fictional scenario.", owner: "Operations lead, supported by finance", indicator: "Percentage of mapped handoffs with an assigned owner; percentage of trial items with documented approval; median days from invoice issuance to first follow-up." },
+      { period: "Days 61–90", title: "Review progress and decisions", action: "Review the indicator log with leadership, record overdue actions and agree which next actions to retain, change or stop.", owner: "Business owner / managing director", indicator: "Count of documented review meetings; percentage of due actions reviewed; count of overdue actions with a recorded decision and owner." },
+    ],
     processTitle: "From questions to an action roadmap",
     stages: [
       ["Qualify & scope", "Agree objectives, boundaries, participants and expected deliverables."],
@@ -95,6 +105,16 @@ export const businessXray = {
       ["تقييم القرارات والسيناريوهات", "عند الاقتضاء، تقييم الافتراضات والخيارات والمفاضلات."],
       ["خارطة تحسين لـ30/60/90 يوماً", "إجراءات مرتبة حسب الأولوية مع مسؤولين مقترحين ومؤشرات قابلة للقياس، تُتفق مع القيادة."],
       ["عرض ومناقشة مع الإدارة", "جلسة يقودها متخصصون لمناقشة النتائج والأولويات والخطوات التالية."],
+    ],
+    roadmapExampleTitle: "خارطة 30/60/90 يوماً — مثال اصطناعي",
+    roadmapExampleNotice: "للتوضيح فقط: شركة صغيرة أو متوسطة افتراضية، وليست حالة عميل أو توصية لأعمالك. هذه إجراءات مقترحة ومقاييس للمتابعة، وليست نتائج موعودة. تتطلب المدد والمسؤولون وخطوط الأساس وأي أهداف اتفاقاً مع القيادة ومراجعة بشرية مهنية.",
+    roadmapActionLabel: "الإجراء المقترح",
+    roadmapOwnerLabel: "المسؤول المقترح",
+    roadmapIndicatorLabel: "مؤشرات قابلة للقياس",
+    roadmapExample: [
+      { period: "الأيام 1–30", title: "تأسيس رؤية للتدفقات النقدية", action: "حصر مدخلات تقارير النقد وإعداد توقع نقدي أسبوعي باستخدام سجلات اصطناعية، مع توثيق المدخلات الناقصة والافتراضات.", owner: "مسؤول المالية", indicator: "عدد التوقعات الأسبوعية المعدّة؛ نسبة المدخلات المطلوبة الموثقة؛ عدد فجوات البيانات غير المعالجة. يُحدد خط الأساس قبل وضع الأهداف." },
+      { period: "الأيام 31–60", title: "توضيح نقطة تسليم حرجة", action: "رسم مسار الفاتورة حتى التحصيل، وتحديد مسؤوليات التسليم، وتجربة قائمة تحقق للموافقات ضمن السيناريو الافتراضي.", owner: "مسؤول العمليات بدعم من المالية", indicator: "نسبة نقاط التسليم المرسومة التي لها مسؤول محدد؛ نسبة البنود التجريبية ذات الموافقة الموثقة؛ وسيط عدد الأيام من إصدار الفاتورة إلى أول متابعة." },
+      { period: "الأيام 61–90", title: "مراجعة التقدم والقرارات", action: "مراجعة سجل المؤشرات مع القيادة، وتوثيق الإجراءات المتأخرة، والاتفاق على الإجراءات التالية التي تُستكمل أو تُعدّل أو تُوقف.", owner: "مالك الشركة / المدير العام", indicator: "عدد اجتماعات المراجعة الموثقة؛ نسبة الإجراءات المستحقة التي روجعت؛ عدد الإجراءات المتأخرة ذات القرار والمسؤول الموثقين." },
     ],
     processTitle: "من الأسئلة إلى خارطة العمل",
     stages: [

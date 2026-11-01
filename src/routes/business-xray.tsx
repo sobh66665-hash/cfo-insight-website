@@ -100,6 +100,35 @@ function BusinessXrayPage() {
         </dl>
       </section>
 
+      <section className="border-t bg-secondary" aria-labelledby="roadmap-example-title">
+        <div className="container-page py-14 md:py-16">
+          <h2 id="roadmap-example-title" className="text-3xl font-semibold tracking-normal md:text-4xl">{t.roadmapExampleTitle}</h2>
+          <div className="mt-5"><Notice>{t.roadmapExampleNotice}</Notice></div>
+          <ol className="mt-8 divide-y border-y">
+            {t.roadmapExample.map(step => <li key={step.period} className="grid gap-5 py-7 md:grid-cols-[12rem_1fr]">
+              <div>
+                <p className="text-sm font-medium text-primary">{step.period}</p>
+                <h3 className="mt-2 text-xl font-semibold">{step.title}</h3>
+              </div>
+              <dl className="grid gap-5 lg:grid-cols-2">
+                <div className="lg:col-span-2">
+                  <dt className="font-semibold">{t.roadmapActionLabel}</dt>
+                  <dd className="mt-2 leading-relaxed text-muted-foreground">{step.action}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">{t.roadmapOwnerLabel}</dt>
+                  <dd className="mt-2 leading-relaxed text-muted-foreground">{step.owner}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">{t.roadmapIndicatorLabel}</dt>
+                  <dd className="mt-2 leading-relaxed text-muted-foreground">{step.indicator}</dd>
+                </div>
+              </dl>
+            </li>)}
+          </ol>
+        </div>
+      </section>
+
       <section className="bg-navy text-navy-foreground">
         <div className="container-page py-14 md:py-16">
           <h2 className="text-3xl font-semibold tracking-normal md:text-4xl">{t.processTitle}</h2>
