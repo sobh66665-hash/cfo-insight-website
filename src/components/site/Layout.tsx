@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 const navItems = [
   { to: "/", key: "home" },
   { to: "/services", key: "services" },
+  { to: "/business-xray", key: "businessXray" },
   { to: "/industries", key: "industries" },
   { to: "/about", key: "about" },
   { to: "/insights", key: "insights" },
@@ -54,9 +55,9 @@ export function SiteHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded focus:bg-card focus:p-2">
         Skip to content
       </a>
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex min-h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[auto_1fr] lg:gap-y-0">
         <Logo />
-        <nav aria-label="Primary" className="hidden lg:block">
+        <nav aria-label="Primary" className="hidden lg:order-last lg:col-span-2 lg:block lg:justify-self-center lg:pb-3">
           <ul className="flex items-center gap-1">
             {navItems.map((n) => (
               <li key={n.to}>
@@ -72,7 +73,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden min-h-16 items-center justify-end gap-2 lg:flex">
           <Button asChild variant="outline" size="sm"><Link to="/audit">{t.nav.home === "Home" ? "Audit workspace" : "مساحة التدقيق"}</Link></Button>
           <LangSwitch />
           <Link to="/login" className="btn btn-outline !py-2 text-sm">{t.login}</Link>

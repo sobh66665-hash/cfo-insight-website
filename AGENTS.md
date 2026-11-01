@@ -13,3 +13,4 @@
 - Keep synthetic audit state in the audit layout's React provider, never browser storage or a backend, so navigation retains edits and reload discards them.
 - Derive dashboard and draft-report counts from the shared engagement model so workflow changes stay consistent across views.
 - Use a manual reviewer-determined sampling worksheet, not an implied statistical calculator, to avoid unsupported sample-size conclusions.
+- Keep the Business X-Ray offer in its own advisory route with shared bilingual copy and a reusable discovery teaser; reuse the existing enquiry routes without adding submission handling.

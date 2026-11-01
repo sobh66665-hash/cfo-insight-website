@@ -43,6 +43,7 @@ export const common = {
     nav: {
       home: "Home",
       services: "Services",
+      businessXray: "Business X-Ray 360°",
       industries: "Who We Help",
       about: "About",
       insights: "Insights",
@@ -69,6 +70,7 @@ export const common = {
     nav: {
       home: "الرئيسية",
       services: "الخدمات",
+      businessXray: "تشخيص الأعمال 360°",
       industries: "من نخدم",
       about: "من نحن",
       insights: "رؤى ومقالات",

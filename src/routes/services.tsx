@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand, Notice, PageHero } from "@/components/site/Layout";
 import { useLang, useT } from "@/lib/i18n";
 import { services } from "@/lib/services";
+import { BusinessXrayTeaser } from "@/components/site/BusinessXrayTeaser";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -10,6 +11,8 @@ export const Route = createFileRoute("/services")({
       { name: "description", content: "Fractional CFO, FP&A, budgeting, cash-flow, reporting, bookkeeping oversight and internal controls advisory." },
       { property: "og:title", content: "Services — CFO Insight" },
       { property: "og:description", content: "Finance support scaled to your stage of growth." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Services,
@@ -36,6 +39,7 @@ function Services() {
   return (
     <>
       <PageHero eyebrow={t.eyebrow} title={t.title} body={t.body} />
+      <BusinessXrayTeaser />
       <section className="container-page py-16">
         <Notice>{t.note}</Notice>
         <div className="mt-10 divide-y border-y">

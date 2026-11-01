@@ -4,6 +4,7 @@ import hero from "@/assets/hero.jpg";
 import { CtaBand } from "@/components/site/Layout";
 import { useLang, useT } from "@/lib/i18n";
 import { services } from "@/lib/services";
+import { BusinessXrayTeaser } from "@/components/site/BusinessXrayTeaser";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,6 +13,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Fractional CFO advisory, planning, cash-flow and reporting support for founders, SMEs and Gulf-region businesses." },
       { property: "og:title", content: "CFO Insight — CFO Advisory" },
       { property: "og:description", content: "Senior financial guidance for founders, SMEs and growing businesses." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -88,6 +91,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <BusinessXrayTeaser />
 
       <section className="container-page py-20">
         <p className="eyebrow">{t.whoEyebrow}</p>
