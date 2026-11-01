@@ -14,13 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      business_xray_ai_guard: {
+        Row: {
+          id: string
+          message: string
+          next_allowed_at: string
+          paused: boolean
+          status: number
+        }
+        Insert: {
+          id: string
+          message?: string
+          next_allowed_at?: string
+          paused?: boolean
+          status?: number
+        }
+        Update: {
+          id?: string
+          message?: string
+          next_allowed_at?: string
+          paused?: boolean
+          status?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      reserve_business_xray_ai: { Args: never; Returns: Json }
     }
     Enums: {
       [_ in never]: never
