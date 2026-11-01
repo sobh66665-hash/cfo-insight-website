@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuditRouteImport } from './routes/audit'
+import { Route as BusinessXrayRouteImport } from './routes/business-xray'
 import { Route as ClientBriefRouteImport } from './routes/client-brief'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndustriesRouteImport } from './routes/industries'
@@ -44,6 +45,11 @@ const AccountRoute = AccountRouteImport.update({
 const AuditRoute = AuditRouteImport.update({
   id: '/audit',
   path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessXrayRoute = BusinessXrayRouteImport.update({
+  id: '/business-xray',
+  path: '/business-xray',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClientBriefRoute = ClientBriefRouteImport.update({
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/audit': typeof AuditRouteWithChildren
+  '/business-xray': typeof BusinessXrayRoute
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/business-xray': typeof BusinessXrayRoute
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/audit': typeof AuditRouteWithChildren
+  '/business-xray': typeof BusinessXrayRoute
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/account'
     | '/audit'
+    | '/business-xray'
     | '/client-brief'
     | '/contact'
     | '/industries'
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/business-xray'
     | '/client-brief'
     | '/contact'
     | '/industries'
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/account'
     | '/audit'
+    | '/business-xray'
     | '/client-brief'
     | '/contact'
     | '/industries'
@@ -223,6 +235,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
   AuditRoute: typeof AuditRouteWithChildren
+  BusinessXrayRoute: typeof BusinessXrayRoute
   ClientBriefRoute: typeof ClientBriefRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
@@ -262,6 +275,13 @@ declare module '@tanstack/react-router' {
       path: '/audit'
       fullPath: '/audit'
       preLoaderRoute: typeof AuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business-xray': {
+      id: '/business-xray'
+      path: '/business-xray'
+      fullPath: '/business-xray'
+      preLoaderRoute: typeof BusinessXrayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/client-brief': {
@@ -370,6 +390,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
   AuditRoute: AuditRouteWithChildren,
+  BusinessXrayRoute: BusinessXrayRoute,
   ClientBriefRoute: ClientBriefRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
