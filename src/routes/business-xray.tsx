@@ -32,7 +32,7 @@ function EnquiryActions() {
       <Button asChild size="lg" className="h-auto whitespace-normal bg-gold py-3 text-navy hover:bg-gold-soft">
         <Link to="/client-brief">{t.primary}<ArrowRight className="rtl:rotate-180" aria-hidden /></Link>
       </Button>
-      <Button asChild size="lg" variant="outline" className="h-auto whitespace-normal py-3">
+      <Button asChild size="lg" variant="outline" className="h-auto whitespace-normal py-3 text-foreground">
         <Link to="/contact">{t.secondary}</Link>
       </Button>
     </div>

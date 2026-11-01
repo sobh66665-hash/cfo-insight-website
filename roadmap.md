@@ -6,6 +6,6 @@
 - [x] Verify rules, existing tests and desktop/mobile workflows; report limitations in AUDIT-MILESTONE-1.md.
 
 # Business X-Ray 360°
-- [ ] Add bilingual offer page with scope, deliverables, process, boundaries and FAQ.
-- [ ] Add navigation, home and services links without touching audit.
-- [ ] Verify navigation, preview-only enquiry flow, English/Arabic and mobile layout.
+- [x] Add bilingual offer page with scope, deliverables, process, boundaries and FAQ.
+- [x] Add navigation, home and services links without touching audit.
+- [x] Verify navigation, preview-only enquiry flow, English/Arabic and mobile layout.
