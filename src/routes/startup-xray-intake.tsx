@@ -150,7 +150,7 @@ function IntakePage() {
                   </label>
                 ))}
               </div>
-              {errors.stage && <p role="alert" className="mt-3 text-sm text-destructive">{errors.stage}</p>}
+              {errors["stage"] && <p role="alert" className="mt-3 text-sm text-destructive">{errors["stage"]}</p>}
             </fieldset>
           )}
 
