@@ -92,7 +92,7 @@ function IntakePage() {
   const next = () => {
     if (step === 0) { if (!stage) return setErrors({ stage: t.errStage }); return go(1); }
     if (step >= 1 && step <= n) {
-      const errs = validateStep(steps[step - 1], answers);
+      const errs = validateStep(steps[step - 1]!, answers);
       if (Object.keys(errs).length) return setErrors(Object.fromEntries(Object.entries(errs).map(([k, v]) => [k, v === "number" ? t.errNumber : t.errRequired])));
     }
     go(step + 1);
@@ -155,7 +155,7 @@ function IntakePage() {
           )}
 
           {step >= 1 && step <= n && (() => {
-            const s = steps[step - 1];
+            const s = steps[step - 1]!;
             const hasAmount = s.fields.some(f => f.type === "amount");
             return (
               <div>

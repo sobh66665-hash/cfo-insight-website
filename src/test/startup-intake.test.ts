@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { UNKNOWN, isAcceptedFile, stepsFor, validateStep } from "@/lib/startup-intake";
 
-const money = stepsFor("prerevenue")[1];
+const money = stepsFor("prerevenue")[1]!;
 describe("startup intake", () => {
   it("shows only stage-relevant questions", () => {
     const ids = (s: Parameters<typeof stepsFor>[0]) => stepsFor(s).flatMap(x => x.fields.map(f => f.id));
