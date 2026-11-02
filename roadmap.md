@@ -15,3 +15,9 @@
 - [x] Add approved-content-only AI answer selection and bilingual on-page question form.
 - [x] Keep visitor questions unsaved; send unsupported questions to the existing Contact form.
 - [x] Verify live AI answers, handoff, errors and English/Arabic display without altering audit.
+# Startup X-Ray intake (prototype, /startup-xray-intake)
+- Execution record / سجل اليوم الثاني: [2026-11-02 — Day 02](docs/execution/2026-11-02-day-02.md)
+- [x] Stage-first bilingual wizard (idea / pre-revenue / early operations), progress, Back/Continue, review and completion screens.
+- [x] "I don't know" on every amount/number; currency choice without conversion; local-only file picker, camera and drag/drop.
+- [x] Entry link from Business X-Ray page; focused tests and mobile walkthrough.
+- Limitations: nothing is saved or sent; "Save and return" is a non-functional label; files are held in page memory only, never uploaded or read. Real intake needs consent, secure storage, access control and retention rules before use.
