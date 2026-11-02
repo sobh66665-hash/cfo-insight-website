@@ -131,7 +131,7 @@ function IntakePage() {
 
         {step < doneStep && (
           <div className="mt-6" aria-live="polite">
-            <p className="text-sm font-medium">{t.step(Math.min(step + 1, total + 1), stage ? total + 1 : 1 + 4)}</p>
+            {stage && <p className="text-sm font-medium">{t.step(step + 1, total + 1)}</p>}
             <div className="mt-2 h-2 rounded-full bg-border" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={stage ? Math.round((step / (total)) * 100) : 0}>
               <div className="h-2 rounded-full bg-gold transition-all" style={{ width: `${stage ? (step / total) * 100 : 0}%` }} />
             </div>

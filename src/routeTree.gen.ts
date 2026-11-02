@@ -20,6 +20,7 @@ import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as StartupXrayIntakeRouteImport } from './routes/startup-xray-intake'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuditIndexRouteImport } from './routes/audit.index'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
@@ -83,6 +84,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StartupXrayIntakeRoute = StartupXrayIntakeRouteImport.update({
+  id: '/startup-xray-intake',
+  path: '/startup-xray-intake',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/startup-xray-intake': typeof StartupXrayIntakeRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit/': typeof AuditIndexRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/startup-xray-intake': typeof StartupXrayIntakeRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit': typeof AuditIndexRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/startup-xray-intake': typeof StartupXrayIntakeRoute
   '/terms': typeof TermsRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/audit/': typeof AuditIndexRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/privacy'
     | '/services'
+    | '/startup-xray-intake'
     | '/terms'
     | '/insights/$slug'
     | '/audit/'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/privacy'
     | '/services'
+    | '/startup-xray-intake'
     | '/terms'
     | '/insights/$slug'
     | '/audit'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/privacy'
     | '/services'
+    | '/startup-xray-intake'
     | '/terms'
     | '/insights/$slug'
     | '/audit/'
@@ -255,6 +267,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
+  StartupXrayIntakeRoute: typeof StartupXrayIntakeRoute
   TermsRoute: typeof TermsRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
@@ -340,6 +353,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/startup-xray-intake': {
+      id: '/startup-xray-intake'
+      path: '/startup-xray-intake'
+      fullPath: '/startup-xray-intake'
+      preLoaderRoute: typeof StartupXrayIntakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -418,6 +438,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
+  StartupXrayIntakeRoute: StartupXrayIntakeRoute,
   TermsRoute: TermsRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   InsightsIndexRoute: InsightsIndexRoute,

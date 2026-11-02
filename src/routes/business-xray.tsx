@@ -156,6 +156,18 @@ function BusinessXrayPage() {
         </div>
       </section>
 
+      <section className="border-t">
+        <div className="container-page flex flex-wrap items-center justify-between gap-4 py-10">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-semibold tracking-normal">{lang === "ar" ? "مؤسس مشروع ناشئ؟" : "Founding a startup?"}</h2>
+            <p className="mt-2 text-muted-foreground">{lang === "ar" ? "جرّب نموذج الاستقبال الإرشادي القصير للمراحل المبكرة. نموذج أولي: لا يُرسل أو يُحفظ أي شيء." : "Try the short guided intake for early-stage founders. Prototype: nothing is sent or saved."}</p>
+          </div>
+          <Button asChild size="lg" variant="outline" className="h-auto whitespace-normal py-3 text-foreground">
+            <Link to="/startup-xray-intake">{lang === "ar" ? "ابدأ استقبال Startup X-Ray" : "Start the Startup X-Ray intake"}<ArrowRight className="rtl:rotate-180" aria-hidden /></Link>
+          </Button>
+        </div>
+      </section>
+
       <BusinessXrayHelper />
 
       <section className="border-t bg-secondary">
