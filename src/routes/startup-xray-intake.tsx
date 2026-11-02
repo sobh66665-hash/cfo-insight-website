@@ -267,7 +267,7 @@ function IntakePage() {
 }
 
 function FieldInput({ f, v, set, err, t, L, currency }: {
-  f: Field; v: string; set: (id: string, v: string) => void; err?: string; t: (typeof ui)["en"]; L: (b: Bi) => string; currency: string;
+  f: Field; v: string; set: (id: string, v: string) => void; err?: string | undefined; t: (typeof ui)["en"]; L: (b: Bi) => string; currency: string;
 }) {
   const id = `f-${f.id}`;
   const desc = [f.help ? `${id}-help` : "", err ? `${id}-err` : ""].filter(Boolean).join(" ") || undefined;
