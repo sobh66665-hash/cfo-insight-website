@@ -21,3 +21,9 @@
 - [x] "I don't know" on every amount/number; currency choice without conversion; local-only file picker, camera and drag/drop.
 - [x] Entry link from Business X-Ray page; focused tests and mobile walkthrough.
 - Limitations: nothing is saved or sent; "Save and return" is a non-functional label; files are held in page memory only, never uploaded or read. Real intake needs consent, secure storage, access control and retention rules before use.
+# Procedure library (phases 1–2, /audit/library)
+- [x] Email sign-in at /auth; personal workspace created per account.
+- [x] Database: roles, organizations, procedures (public/private), version history, audit log, public submissions with admin-only approval, copy-to-private.
+- [x] Library list with search/filters, detail page, private create/edit/delete, suggest-for-public, admin review queue, fixed copy into demo engagement.
+- [ ] First library administrator: assign manually after you create your account (blocked on your account).
+- Not done: Google sign-in; engagement snapshots stored in the database (demo engagements stay in memory); category reference tables.

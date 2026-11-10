@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuditRouteImport } from './routes/audit'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BusinessXrayRouteImport } from './routes/business-xray'
 import { Route as ClientBriefRouteImport } from './routes/client-brief'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -28,6 +29,8 @@ import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as ApiPublicBusinessXrayHelperRouteImport } from './routes/api.public.business-xray-helper'
 import { Route as AuditEngagementsIndexRouteImport } from './routes/audit.engagements.index'
 import { Route as AuditEngagementsEngagementIdRouteImport } from './routes/audit.engagements.$engagementId'
+import { Route as AuditLibraryIndexRouteImport } from './routes/audit.library.index'
+import { Route as AuditLibraryProcedureIdRouteImport } from './routes/audit.library.$procedureId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,6 +50,11 @@ const AccountRoute = AccountRouteImport.update({
 const AuditRoute = AuditRouteImport.update({
   id: '/audit',
   path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessXrayRoute = BusinessXrayRouteImport.update({
@@ -126,12 +134,23 @@ const AuditEngagementsEngagementIdRoute =
     path: '/engagements/$engagementId',
     getParentRoute: () => AuditRoute,
   } as any)
+const AuditLibraryIndexRoute = AuditLibraryIndexRouteImport.update({
+  id: '/library/',
+  path: '/library/',
+  getParentRoute: () => AuditRoute,
+} as any)
+const AuditLibraryProcedureIdRoute = AuditLibraryProcedureIdRouteImport.update({
+  id: '/library/$procedureId',
+  path: '/library/$procedureId',
+  getParentRoute: () => AuditRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/audit': typeof AuditRouteWithChildren
+  '/auth': typeof AuthRoute
   '/business-xray': typeof BusinessXrayRoute
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
@@ -146,12 +165,15 @@ export interface FileRoutesByFullPath {
   '/insights/': typeof InsightsIndexRoute
   '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/library/$procedureId': typeof AuditLibraryProcedureIdRoute
   '/audit/engagements/': typeof AuditEngagementsIndexRoute
+  '/audit/library/': typeof AuditLibraryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
   '/business-xray': typeof BusinessXrayRoute
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
@@ -166,7 +188,9 @@ export interface FileRoutesByTo {
   '/insights': typeof InsightsIndexRoute
   '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/library/$procedureId': typeof AuditLibraryProcedureIdRoute
   '/audit/engagements': typeof AuditEngagementsIndexRoute
+  '/audit/library': typeof AuditLibraryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -174,6 +198,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
   '/audit': typeof AuditRouteWithChildren
+  '/auth': typeof AuthRoute
   '/business-xray': typeof BusinessXrayRoute
   '/client-brief': typeof ClientBriefRoute
   '/contact': typeof ContactRoute
@@ -188,7 +213,9 @@ export interface FileRoutesById {
   '/insights/': typeof InsightsIndexRoute
   '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/library/$procedureId': typeof AuditLibraryProcedureIdRoute
   '/audit/engagements/': typeof AuditEngagementsIndexRoute
+  '/audit/library/': typeof AuditLibraryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -197,6 +224,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/account'
     | '/audit'
+    | '/auth'
     | '/business-xray'
     | '/client-brief'
     | '/contact'
@@ -211,12 +239,15 @@ export interface FileRouteTypes {
     | '/insights/'
     | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
+    | '/audit/library/$procedureId'
     | '/audit/engagements/'
+    | '/audit/library/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/account'
+    | '/auth'
     | '/business-xray'
     | '/client-brief'
     | '/contact'
@@ -231,13 +262,16 @@ export interface FileRouteTypes {
     | '/insights'
     | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
+    | '/audit/library/$procedureId'
     | '/audit/engagements'
+    | '/audit/library'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/account'
     | '/audit'
+    | '/auth'
     | '/business-xray'
     | '/client-brief'
     | '/contact'
@@ -252,7 +286,9 @@ export interface FileRouteTypes {
     | '/insights/'
     | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
+    | '/audit/library/$procedureId'
     | '/audit/engagements/'
+    | '/audit/library/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -260,6 +296,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
   AuditRoute: typeof AuditRouteWithChildren
+  AuthRoute: typeof AuthRoute
   BusinessXrayRoute: typeof BusinessXrayRoute
   ClientBriefRoute: typeof ClientBriefRoute
   ContactRoute: typeof ContactRoute
@@ -302,6 +339,13 @@ declare module '@tanstack/react-router' {
       path: '/audit'
       fullPath: '/audit'
       preLoaderRoute: typeof AuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business-xray': {
@@ -409,19 +453,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuditEngagementsEngagementIdRouteImport
       parentRoute: typeof AuditRoute
     }
+    '/audit/library/': {
+      id: '/audit/library/'
+      path: '/library'
+      fullPath: '/audit/library/'
+      preLoaderRoute: typeof AuditLibraryIndexRouteImport
+      parentRoute: typeof AuditRoute
+    }
+    '/audit/library/$procedureId': {
+      id: '/audit/library/$procedureId'
+      path: '/library/$procedureId'
+      fullPath: '/audit/library/$procedureId'
+      preLoaderRoute: typeof AuditLibraryProcedureIdRouteImport
+      parentRoute: typeof AuditRoute
+    }
   }
 }
 
 interface AuditRouteChildren {
   AuditIndexRoute: typeof AuditIndexRoute
   AuditEngagementsEngagementIdRoute: typeof AuditEngagementsEngagementIdRoute
+  AuditLibraryProcedureIdRoute: typeof AuditLibraryProcedureIdRoute
   AuditEngagementsIndexRoute: typeof AuditEngagementsIndexRoute
+  AuditLibraryIndexRoute: typeof AuditLibraryIndexRoute
 }
 
 const AuditRouteChildren: AuditRouteChildren = {
   AuditIndexRoute: AuditIndexRoute,
   AuditEngagementsEngagementIdRoute: AuditEngagementsEngagementIdRoute,
+  AuditLibraryProcedureIdRoute: AuditLibraryProcedureIdRoute,
   AuditEngagementsIndexRoute: AuditEngagementsIndexRoute,
+  AuditLibraryIndexRoute: AuditLibraryIndexRoute,
 }
 
 const AuditRouteWithChildren = AuditRoute._addFileChildren(AuditRouteChildren)
@@ -431,6 +493,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
   AuditRoute: AuditRouteWithChildren,
+  AuthRoute: AuthRoute,
   BusinessXrayRoute: BusinessXrayRoute,
   ClientBriefRoute: ClientBriefRoute,
   ContactRoute: ContactRoute,

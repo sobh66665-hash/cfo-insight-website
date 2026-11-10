@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_log: {
+        Row: {
+          action: string
+          actor: string | null
+          at: string
+          details: Json
+          id: number
+          row_id: string | null
+          table_name: string
+        }
+        Insert: {
+          action: string
+          actor?: string | null
+          at?: string
+          details?: Json
+          id?: never
+          row_id?: string | null
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          at?: string
+          details?: Json
+          id?: never
+          row_id?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
       business_xray_ai_guard: {
         Row: {
           id: string
@@ -38,15 +68,302 @@ export type Database = {
         }
         Relationships: []
       }
+      organization_members: {
+        Row: {
+          created_at: string
+          organization_id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          organization_id: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          organization_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_members_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizations: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          is_personal: boolean
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          is_personal?: boolean
+          name: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          is_personal?: boolean
+          name?: string
+        }
+        Relationships: []
+      }
+      procedure_versions: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          id: string
+          procedure_id: string
+          snapshot: Json
+          version: number
+        }
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          procedure_id: string
+          snapshot: Json
+          version: number
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          procedure_id?: string
+          snapshot?: Json
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "procedure_versions_procedure_id_fkey"
+            columns: ["procedure_id"]
+            isOneToOne: false
+            referencedRelation: "procedures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      procedures: {
+        Row: {
+          created_at: string
+          created_by: string
+          domain: string
+          evidence_ar: string
+          evidence_en: string
+          id: string
+          license_name: string
+          license_notes: string
+          objective_ar: string
+          objective_en: string
+          organization_id: string | null
+          process: string
+          review_status: string
+          risks: Json
+          sector: string
+          source_procedure_id: string | null
+          source_reference: string
+          source_type: string
+          source_version: number | null
+          steps: Json
+          test_type: string
+          title_ar: string
+          title_en: string
+          updated_at: string
+          updated_by: string | null
+          version: number
+          visibility: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string
+          domain?: string
+          evidence_ar?: string
+          evidence_en?: string
+          id?: string
+          license_name?: string
+          license_notes?: string
+          objective_ar?: string
+          objective_en?: string
+          organization_id?: string | null
+          process?: string
+          review_status?: string
+          risks?: Json
+          sector?: string
+          source_procedure_id?: string | null
+          source_reference?: string
+          source_type?: string
+          source_version?: number | null
+          steps?: Json
+          test_type?: string
+          title_ar?: string
+          title_en: string
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+          visibility: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          domain?: string
+          evidence_ar?: string
+          evidence_en?: string
+          id?: string
+          license_name?: string
+          license_notes?: string
+          objective_ar?: string
+          objective_en?: string
+          organization_id?: string | null
+          process?: string
+          review_status?: string
+          risks?: Json
+          sector?: string
+          source_procedure_id?: string | null
+          source_reference?: string
+          source_type?: string
+          source_version?: number | null
+          steps?: Json
+          test_type?: string
+          title_ar?: string
+          title_en?: string
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "procedures_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "procedures_source_procedure_id_fkey"
+            columns: ["source_procedure_id"]
+            isOneToOne: false
+            referencedRelation: "procedures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      public_submissions: {
+        Row: {
+          created_at: string
+          id: string
+          procedure_id: string
+          proposed_snapshot: Json
+          reviewed_at: string | null
+          reviewer_id: string | null
+          reviewer_note: string
+          status: string
+          submitted_by: string
+          target_procedure_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          procedure_id: string
+          proposed_snapshot: Json
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          reviewer_note?: string
+          status?: string
+          submitted_by: string
+          target_procedure_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          procedure_id?: string
+          proposed_snapshot?: Json
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          reviewer_note?: string
+          status?: string
+          submitted_by?: string
+          target_procedure_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "public_submissions_procedure_id_fkey"
+            columns: ["procedure_id"]
+            isOneToOne: false
+            referencedRelation: "procedures"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "public_submissions_target_procedure_id_fkey"
+            columns: ["target_procedure_id"]
+            isOneToOne: false
+            referencedRelation: "procedures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      can_edit_org: { Args: { _org: string; _user: string }; Returns: boolean }
+      copy_procedure_to_private: {
+        Args: { _procedure_id: string }
+        Returns: string
+      }
+      ensure_personal_organization: { Args: never; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_org_member: { Args: { _org: string; _user: string }; Returns: boolean }
       reserve_business_xray_ai: { Args: never; Returns: Json }
+      review_public_submission: {
+        Args: { _approve: boolean; _note: string; _submission_id: string }
+        Returns: string
+      }
+      submit_for_public_library: {
+        Args: { _procedure_id: string }
+        Returns: string
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "library_admin" | "library_reviewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -173,6 +490,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["library_admin", "library_reviewer"],
+    },
   },
 } as const

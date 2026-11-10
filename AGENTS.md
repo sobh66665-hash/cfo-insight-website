@@ -10,7 +10,8 @@
 <!-- LOVABLE:END -->
 
 - Keep the audit product under `/audit` with its own scoped shell and CSS tokens; the advisory pages must remain intact.
-- Keep synthetic audit state in the audit layout's React provider, never browser storage or a backend, so navigation retains edits and reload discards them.
+- Keep synthetic demo engagement state in the audit layout's React provider, never browser storage or a backend, so reload discards it; only the signed-in procedure library is persisted.
+- Procedure library access is enforced by database policies and security-definer functions (ownership, versioning, publishing); the UI never decides permissions, and public publishing happens only through administrator review.
 - Derive dashboard and draft-report counts from the shared engagement model so workflow changes stay consistent across views.
 - Use a manual reviewer-determined sampling worksheet, not an implied statistical calculator, to avoid unsupported sample-size conclusions.
 - Keep the Business X-Ray offer in its own advisory route with shared bilingual copy and a reusable discovery teaser; reuse the existing enquiry routes without adding submission handling.
