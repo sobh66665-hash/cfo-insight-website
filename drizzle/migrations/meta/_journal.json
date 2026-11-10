@@ -43,6 +43,13 @@
       "when": 1794341178323,
       "tag": "0005_a1_least_privilege_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794341375789,
+      "tag": "0006_a2_immutable_audit_records",
+      "breakpoints": true
     }
   ]
 }
