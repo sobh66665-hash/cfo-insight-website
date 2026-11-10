@@ -14,6 +14,153 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_clients: {
+        Row: {
+          address: string
+          contacts: Json
+          country: string
+          created_at: string
+          created_by: string
+          id: string
+          industry: string
+          legal_name: string
+          organization_id: string
+          registration_no: string
+          tax_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          address?: string
+          contacts?: Json
+          country?: string
+          created_at?: string
+          created_by: string
+          id?: string
+          industry?: string
+          legal_name: string
+          organization_id: string
+          registration_no?: string
+          tax_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          address?: string
+          contacts?: Json
+          country?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          industry?: string
+          legal_name?: string
+          organization_id?: string
+          registration_no?: string
+          tax_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_clients_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      audit_engagements: {
+        Row: {
+          client_id: string | null
+          completed_at: string | null
+          created_at: string
+          created_by: string
+          engagement_type: string | null
+          id: string
+          key_dates: Json
+          lead: string
+          objectives: string
+          organization_id: string
+          period_end: string | null
+          period_start: string | null
+          program_id: string
+          reporting_currency: string
+          scope_notes: string
+          status: string
+          team: Json
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          client_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          created_by: string
+          engagement_type?: string | null
+          id?: string
+          key_dates?: Json
+          lead?: string
+          objectives?: string
+          organization_id: string
+          period_end?: string | null
+          period_start?: string | null
+          program_id: string
+          reporting_currency?: string
+          scope_notes?: string
+          status?: string
+          team?: Json
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          client_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string
+          engagement_type?: string | null
+          id?: string
+          key_dates?: Json
+          lead?: string
+          objectives?: string
+          organization_id?: string
+          period_end?: string | null
+          period_start?: string | null
+          program_id?: string
+          reporting_currency?: string
+          scope_notes?: string
+          status?: string
+          team?: Json
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_engagements_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "audit_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "audit_engagements_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "audit_engagements_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: true
+            referencedRelation: "audit_programs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_log: {
         Row: {
           action: string
@@ -43,6 +190,98 @@ export type Database = {
           table_name?: string
         }
         Relationships: []
+      }
+      audit_program_items: {
+        Row: {
+          created_at: string
+          id: string
+          position: number
+          program_id: string
+          snapshot: Json
+          source_procedure_id: string | null
+          source_review_status: string
+          source_version: number
+          source_visibility: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          position: number
+          program_id: string
+          snapshot: Json
+          source_procedure_id?: string | null
+          source_review_status: string
+          source_version: number
+          source_visibility: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          position?: number
+          program_id?: string
+          snapshot?: Json
+          source_procedure_id?: string | null
+          source_review_status?: string
+          source_version?: number
+          source_visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_program_items_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "audit_programs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "audit_program_items_source_procedure_id_fkey"
+            columns: ["source_procedure_id"]
+            isOneToOne: false
+            referencedRelation: "procedures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      audit_programs: {
+        Row: {
+          approved_at: string
+          approved_by: string
+          created_at: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          scope: Json
+          status: string
+        }
+        Insert: {
+          approved_at?: string
+          approved_by: string
+          created_at?: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          scope?: Json
+          status?: string
+        }
+        Update: {
+          approved_at?: string
+          approved_by?: string
+          created_at?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          scope?: Json
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_programs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       business_xray_ai_guard: {
         Row: {
@@ -338,6 +577,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_audit_program: {
+        Args: {
+          _confirm_unreviewed: boolean
+          _idempotency_key: string
+          _org: string
+          _procedure_ids: string[]
+          _scope: Json
+          _title: string
+        }
+        Returns: string
+      }
       can_edit_org: { Args: { _org: string; _user: string }; Returns: boolean }
       copy_procedure_to_private: {
         Args: { _procedure_id: string }
@@ -356,6 +606,14 @@ export type Database = {
       review_public_submission: {
         Args: { _approve: boolean; _note: string; _submission_id: string }
         Returns: string
+      }
+      save_audit_client: {
+        Args: { _client_id: string; _data: Json; _org: string }
+        Returns: string
+      }
+      save_audit_engagement: {
+        Args: { _complete: boolean; _data: Json; _engagement_id: string }
+        Returns: undefined
       }
       submit_for_public_library: {
         Args: { _procedure_id: string }

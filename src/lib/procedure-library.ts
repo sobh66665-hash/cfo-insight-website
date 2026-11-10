@@ -27,7 +27,7 @@ export const emptyProcedure: ProcedureInput = { title_en: '', title_ar: '', obje
 /** Splits a textarea into one trimmed entry per non-empty line. */
 export function linesToList(value: string) { return value.split('\n').map(s => s.trim()).filter(Boolean); }
 
-export type LibraryRow = ProcedureInput & { id: string; visibility: 'public' | 'private'; version: number; review_status: string; source_procedure_id: string | null; source_version: number | null; updated_at: string };
+export type LibraryRow = ProcedureInput & { id: string; organization_id?: string | null; visibility: 'public' | 'private'; version: number; review_status: string; source_procedure_id: string | null; source_version: number | null; updated_at: string };
 
 /** Creates a fixed copy for an engagement; later library edits never change it. */
 export function snapshotForEngagement(row: LibraryRow, nextId: string, riskId: string, owner: string): Procedure {

@@ -30,6 +30,8 @@ import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as ApiPublicBusinessXrayHelperRouteImport } from './routes/api.public.business-xray-helper'
 import { Route as AuditEngagementsIndexRouteImport } from './routes/audit.engagements.index'
 import { Route as AuditEngagementsEngagementIdRouteImport } from './routes/audit.engagements.$engagementId'
+import { Route as AuditFilesIndexRouteImport } from './routes/audit.files.index'
+import { Route as AuditFilesEngagementIdRouteImport } from './routes/audit.files.$engagementId'
 import { Route as AuditLibraryIndexRouteImport } from './routes/audit.library.index'
 import { Route as AuditLibraryProcedureIdRouteImport } from './routes/audit.library.$procedureId'
 
@@ -140,6 +142,16 @@ const AuditEngagementsEngagementIdRoute =
     path: '/engagements/$engagementId',
     getParentRoute: () => AuditRoute,
   } as any)
+const AuditFilesIndexRoute = AuditFilesIndexRouteImport.update({
+  id: '/files/',
+  path: '/files/',
+  getParentRoute: () => AuditRoute,
+} as any)
+const AuditFilesEngagementIdRoute = AuditFilesEngagementIdRouteImport.update({
+  id: '/files/$engagementId',
+  path: '/files/$engagementId',
+  getParentRoute: () => AuditRoute,
+} as any)
 const AuditLibraryIndexRoute = AuditLibraryIndexRouteImport.update({
   id: '/library/',
   path: '/library/',
@@ -172,8 +184,10 @@ export interface FileRoutesByFullPath {
   '/insights/': typeof InsightsIndexRoute
   '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/files/$engagementId': typeof AuditFilesEngagementIdRoute
   '/audit/library/$procedureId': typeof AuditLibraryProcedureIdRoute
   '/audit/engagements/': typeof AuditEngagementsIndexRoute
+  '/audit/files/': typeof AuditFilesIndexRoute
   '/audit/library/': typeof AuditLibraryIndexRoute
 }
 export interface FileRoutesByTo {
@@ -196,8 +210,10 @@ export interface FileRoutesByTo {
   '/insights': typeof InsightsIndexRoute
   '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/files/$engagementId': typeof AuditFilesEngagementIdRoute
   '/audit/library/$procedureId': typeof AuditLibraryProcedureIdRoute
   '/audit/engagements': typeof AuditEngagementsIndexRoute
+  '/audit/files': typeof AuditFilesIndexRoute
   '/audit/library': typeof AuditLibraryIndexRoute
 }
 export interface FileRoutesById {
@@ -222,8 +238,10 @@ export interface FileRoutesById {
   '/insights/': typeof InsightsIndexRoute
   '/api/public/business-xray-helper': typeof ApiPublicBusinessXrayHelperRoute
   '/audit/engagements/$engagementId': typeof AuditEngagementsEngagementIdRoute
+  '/audit/files/$engagementId': typeof AuditFilesEngagementIdRoute
   '/audit/library/$procedureId': typeof AuditLibraryProcedureIdRoute
   '/audit/engagements/': typeof AuditEngagementsIndexRoute
+  '/audit/files/': typeof AuditFilesIndexRoute
   '/audit/library/': typeof AuditLibraryIndexRoute
 }
 export interface FileRouteTypes {
@@ -249,8 +267,10 @@ export interface FileRouteTypes {
     | '/insights/'
     | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
+    | '/audit/files/$engagementId'
     | '/audit/library/$procedureId'
     | '/audit/engagements/'
+    | '/audit/files/'
     | '/audit/library/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -273,8 +293,10 @@ export interface FileRouteTypes {
     | '/insights'
     | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
+    | '/audit/files/$engagementId'
     | '/audit/library/$procedureId'
     | '/audit/engagements'
+    | '/audit/files'
     | '/audit/library'
   id:
     | '__root__'
@@ -298,8 +320,10 @@ export interface FileRouteTypes {
     | '/insights/'
     | '/api/public/business-xray-helper'
     | '/audit/engagements/$engagementId'
+    | '/audit/files/$engagementId'
     | '/audit/library/$procedureId'
     | '/audit/engagements/'
+    | '/audit/files/'
     | '/audit/library/'
   fileRoutesById: FileRoutesById
 }
@@ -473,6 +497,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuditEngagementsEngagementIdRouteImport
       parentRoute: typeof AuditRoute
     }
+    '/audit/files/': {
+      id: '/audit/files/'
+      path: '/files'
+      fullPath: '/audit/files/'
+      preLoaderRoute: typeof AuditFilesIndexRouteImport
+      parentRoute: typeof AuditRoute
+    }
+    '/audit/files/$engagementId': {
+      id: '/audit/files/$engagementId'
+      path: '/files/$engagementId'
+      fullPath: '/audit/files/$engagementId'
+      preLoaderRoute: typeof AuditFilesEngagementIdRouteImport
+      parentRoute: typeof AuditRoute
+    }
     '/audit/library/': {
       id: '/audit/library/'
       path: '/library'
@@ -493,16 +531,20 @@ declare module '@tanstack/react-router' {
 interface AuditRouteChildren {
   AuditIndexRoute: typeof AuditIndexRoute
   AuditEngagementsEngagementIdRoute: typeof AuditEngagementsEngagementIdRoute
+  AuditFilesEngagementIdRoute: typeof AuditFilesEngagementIdRoute
   AuditLibraryProcedureIdRoute: typeof AuditLibraryProcedureIdRoute
   AuditEngagementsIndexRoute: typeof AuditEngagementsIndexRoute
+  AuditFilesIndexRoute: typeof AuditFilesIndexRoute
   AuditLibraryIndexRoute: typeof AuditLibraryIndexRoute
 }
 
 const AuditRouteChildren: AuditRouteChildren = {
   AuditIndexRoute: AuditIndexRoute,
   AuditEngagementsEngagementIdRoute: AuditEngagementsEngagementIdRoute,
+  AuditFilesEngagementIdRoute: AuditFilesEngagementIdRoute,
   AuditLibraryProcedureIdRoute: AuditLibraryProcedureIdRoute,
   AuditEngagementsIndexRoute: AuditEngagementsIndexRoute,
+  AuditFilesIndexRoute: AuditFilesIndexRoute,
   AuditLibraryIndexRoute: AuditLibraryIndexRoute,
 }
 

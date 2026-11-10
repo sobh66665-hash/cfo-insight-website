@@ -27,3 +27,8 @@
 - [x] Library list with search/filters, detail page, private create/edit/delete, suggest-for-public, admin review queue, fixed copy into demo engagement.
 - [ ] First library administrator: assign manually after you create your account (blocked on your account).
 - Not done: Google sign-in; engagement snapshots stored in the database (demo engagements stay in memory); category reference tables.
+# Audit program builder and saved audit files (approved 2026-11-10)
+- [x] Database: clients, approved programs with fixed procedure copies, saved engagements; workspace-only access; safe repeat-click handling.
+- [x] Library: automatic suggestions from filters, multi-select, review and approve program (no library status change).
+- [x] Saved audit files list, setup steps with draft saves, client match choice, Complete setup.
+- [x] Tests (permission script + unit), build, browser check.

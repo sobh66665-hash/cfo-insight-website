@@ -1,7 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { LibraryRow, ProcedureInput } from '@/lib/procedure-library';
 
-const cols = 'id, visibility, version, review_status, source_procedure_id, source_version, updated_at, title_en, title_ar, objective_en, objective_ar, evidence_en, evidence_ar, steps, risks, domain, process, sector, test_type, source_type, source_reference, license_name, license_notes';
+const cols = 'id, organization_id, visibility, version, review_status, source_procedure_id, source_version, updated_at, title_en, title_ar, objective_en, objective_ar, evidence_en, evidence_ar, steps, risks, domain, process, sector, test_type, source_type, source_reference, license_name, license_notes';
 function fail(error: { message: string } | null) { if (error) throw new Error(error.message); }
 
 export async function listProcedures(): Promise<LibraryRow[]> {
@@ -31,3 +31,35 @@ export async function listSubmissions() {
   return data ?? [];
 }
 export async function reviewSubmission(id: string, approve: boolean, note: string) { const { error } = await supabase.rpc('review_public_submission', { _submission_id: id, _approve: approve, _note: note }); fail(error); }
+
+export type Workspace = { id: string; name: string; role: string; is_personal: boolean };
+export async function listWorkspaces(): Promise<Workspace[]> {
+  const { data, error } = await supabase.from('organization_members').select('organization_id, role, organizations(name, is_personal)'); fail(error);
+  return (data ?? []).map(m => { const o = m.organizations as unknown as { name: string; is_personal: boolean } | null; return { id: m.organization_id, role: m.role, name: o?.name ?? 'Workspace', is_personal: !!o?.is_personal }; });
+}
+export async function approveProgram(a: { org: string; scope: Record<string, string>; ids: string[]; key: string; confirm: boolean; title: string }) {
+  const { data, error } = await supabase.rpc('approve_audit_program', { _org: a.org, _scope: a.scope, _procedure_ids: a.ids, _idempotency_key: a.key, _confirm_unreviewed: a.confirm, _title: a.title }); fail(error);
+  return data as string;
+}
+export async function listAuditFiles() {
+  const { data, error } = await supabase.from('audit_engagements').select('id, organization_id, title, status, period_start, period_end, updated_at, audit_clients(legal_name), audit_programs(audit_program_items(count))').order('updated_at', { ascending: false }); fail(error);
+  return data ?? [];
+}
+export async function getAuditFile(id: string) {
+  const { data, error } = await supabase.from('audit_engagements').select('*').eq('id', id).maybeSingle(); fail(error); return data;
+}
+export async function getProgramItems(programId: string) {
+  const { data, error } = await supabase.from('audit_program_items').select('*').eq('program_id', programId).order('position'); fail(error); return data ?? [];
+}
+export async function getProgram(programId: string) {
+  const { data, error } = await supabase.from('audit_programs').select('*').eq('id', programId).maybeSingle(); fail(error); return data;
+}
+export async function listClients(org: string) {
+  const { data, error } = await supabase.from('audit_clients').select('*').eq('organization_id', org).order('legal_name'); fail(error); return data ?? [];
+}
+export async function saveClient(org: string, clientId: string | null, input: unknown) {
+  const { data, error } = await supabase.rpc('save_audit_client', { _org: org, _client_id: clientId as string, _data: input as never }); fail(error); return data as string;
+}
+export async function saveAuditFile(id: string, input: unknown, complete: boolean) {
+  const { error } = await supabase.rpc('save_audit_engagement', { _engagement_id: id, _data: input as never, _complete: complete }); fail(error);
+}

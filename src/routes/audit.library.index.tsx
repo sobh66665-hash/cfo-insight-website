@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { domains, processes, sectors, testTypes, emptyProcedure, matchesFilters } from '@/lib/procedure-library';
 import { listProcedures, createPrivate, isLibraryAdmin, listSubmissions, reviewSubmission } from '@/components/audit/library/data';
 import { ProcedureForm } from '@/components/audit/library/ProcedureForm';
+import { ProgramBuilder } from '@/components/audit/program/ProgramBuilder';
 import { SignInGate } from '@/components/audit/library/SignInGate';
 import { Badge, Field, SectionTitle, Table, useAuditText } from '@/components/audit/shared';
 
@@ -26,7 +27,7 @@ const noFilters = { q: '', domain: '', process: '', sector: '', test_type: '' };
 
 function Library({ userId, email }: { userId: string; email: string }) {
   const t = useAuditText(); const qc = useQueryClient(); const navigate = useNavigate();
-  const [tab, setTab] = useState<'public' | 'private' | 'review'>('public');
+  const [tab, setTab] = useState<'public' | 'private' | 'program' | 'review'>('public');
   const [f, setF] = useState(noFilters);
   const filtered = Object.values(f).some(Boolean);
   const [creating, setCreating] = useState(false);
@@ -38,15 +39,16 @@ function Library({ userId, email }: { userId: string; email: string }) {
   const sel = (k: keyof typeof f, label: string, opts: readonly string[]) => <Field label={label}><select className="audit-input" value={f[k]} onChange={e => setF({ ...f, [k]: e.target.value })}><option value="">{t('All', 'الكل')}</option>{opts.map(o => <option key={o}>{o}</option>)}</select></Field>;
   return <>
     <SectionTitle title={t('Procedure library', 'مكتبة الإجراءات')} body={t('Public procedures are approved by a library administrator. Private procedures belong to your workspace.', 'يعتمد مسؤول المكتبة الإجراءات العامة. الإجراءات الخاصة تخص مساحتك.')} action={<div className="flex flex-wrap items-center gap-2"><span className="text-xs text-muted-foreground">{email}</span><Button size="sm" variant="outline" onClick={signOut}><LogOut/>{t('Sign out', 'خروج')}</Button><Button size="sm" onClick={() => setCreating(true)}><Plus/>{t('New private procedure', 'إجراء خاص جديد')}</Button></div>}/>
-    <div role="tablist" className="mb-4 flex gap-2">{([['public', t('Public library', 'المكتبة العامة')], ['private', t('My procedures', 'إجراءاتي')], ...(admin.data ? [['review', t('Review submissions', 'مراجعة الاقتراحات')]] : [])] as [typeof tab, string][]).map(([k, l]) => <Button key={k} role="tab" aria-selected={tab === k} size="sm" variant={tab === k ? 'default' : 'outline'} onClick={() => setTab(k)}>{l}</Button>)}</div>
+    <div role="tablist" className="mb-4 flex gap-2">{([['public', t('Public library', 'المكتبة العامة')], ['private', t('My procedures', 'إجراءاتي')], ['program', t('Build audit program', 'بناء برنامج التدقيق')], ...(admin.data ? [['review', t('Review submissions', 'مراجعة الاقتراحات')]] : [])] as [typeof tab, string][]).map(([k, l]) => <Button key={k} role="tab" aria-selected={tab === k} size="sm" variant={tab === k ? 'default' : 'outline'} onClick={() => setTab(k)}>{l}</Button>)}</div>
     {tab === 'review' ? <ReviewQueue/> : <>
       <div className="mb-4 grid gap-3 rounded-lg border bg-card p-4 md:grid-cols-5"><Field label={t('Search', 'بحث')}><input type="search" className="audit-input" value={f.q} onChange={e => setF({ ...f, q: e.target.value })}/></Field>{sel('domain', t('Domain', 'المجال'), domains)}{sel('process', t('Process', 'العملية'), processes)}{sel('sector', t('Sector', 'القطاع'), sectors)}{sel('test_type', t('Test type', 'نوع الاختبار'), testTypes)}</div>
+      {tab === 'program' ? (q.isLoading ? <p role="status" className="text-sm text-muted-foreground">{t('Loading procedures…', 'جارٍ تحميل الإجراءات…')}</p> : q.isError ? <p role="alert" className="text-sm text-destructive">{q.error.message}</p> : <ProgramBuilder rows={q.data ?? []} filters={f} userId={userId}/>) : <>
       {!q.isLoading && !q.isError && <p role="status" aria-live="polite" className="mb-2 text-xs text-muted-foreground">{tab === 'public' ? t('Public library', 'المكتبة العامة') : t('My procedures', 'إجراءاتي')} · {t(`${rows.length} shown`, `${rows.length} معروضة`)}{filtered ? t(' · filters on', ' · الفلاتر مفعّلة') : ''}</p>}
       {q.isLoading ? <p role="status" className="text-sm text-muted-foreground">{t('Loading procedures…', 'جارٍ تحميل الإجراءات…')}</p>
         : q.isError ? <p role="alert" className="text-sm text-destructive">{t('Could not load procedures.', 'تعذر تحميل الإجراءات.')} {q.error.message}</p>
         : rows.length === 0 ? <div role="status" className="rounded-lg border border-dashed bg-card p-8 text-center text-sm text-muted-foreground">{filtered ? <>{t('No procedures match these filters.', 'لا توجد إجراءات تطابق هذه الفلاتر.')} <Button size="sm" variant="link" onClick={() => setF(noFilters)}>{t('Clear filters', 'مسح الفلاتر')}</Button></> : tab === 'public' ? t('No approved public procedures yet.', 'لا توجد إجراءات عامة معتمدة بعد.') : t('No private procedures yet. Create one or copy from the public library.', 'لا إجراءات خاصة بعد. أنشئ واحدًا أو انسخ من المكتبة العامة.')}</div>
         : <div className="overflow-hidden rounded-lg border bg-card"><Table headers={[t('Procedure', 'الإجراء'), t('Domain / process', 'المجال / العملية'), t('Test type', 'نوع الاختبار'), t('Version', 'الإصدار'), t('Status', 'الحالة')]}>{rows.map(r => <tr key={r.id}><td><Link className="font-medium text-primary underline-offset-2 hover:underline" to="/audit/library/$procedureId" params={{ procedureId: r.id }}>{r.title_en}</Link>{r.title_ar && <p className="text-xs text-muted-foreground" dir="rtl">{r.title_ar}</p>}</td><td className="text-xs">{[r.domain, r.process].filter(Boolean).join(' · ') || '—'}</td><td className="text-xs">{r.test_type || '—'}</td><td>v{r.version}</td><td><Badge tone={r.review_status === 'approved' ? 'success' : 'neutral'}>{r.review_status}</Badge></td></tr>)}</Table></div>}
-    </>}
+    </>}</>}
     <Dialog open={creating} onOpenChange={setCreating}><DialogContent className="max-h-[90dvh] max-w-3xl overflow-y-auto"><DialogTitle>{t('New private procedure', 'إجراء خاص جديد')}</DialogTitle><DialogDescription>{t('Saved to your workspace only.', 'يُحفظ في مساحتك فقط.')}</DialogDescription><ProcedureForm initial={emptyProcedure} busy={create.isPending} onSubmit={v => create.mutate(v)}/></DialogContent></Dialog>
   </>;
 }

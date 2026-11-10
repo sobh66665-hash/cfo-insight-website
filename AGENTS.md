@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Keep the audit product under `/audit` with its own scoped shell and CSS tokens; the advisory pages must remain intact.
-- Keep synthetic demo engagement state in the audit layout's React provider, never browser storage or a backend, so reload discards it; only the signed-in procedure library is persisted.
+- Keep synthetic demo engagement state in the audit layout's React provider (never browser storage or a backend) so reload discards it; saved audit files, clients and approved programs live in the database, created and edited only through security-definer functions with workspace-membership checks, because the owner approved persistent client/engagement records.
 - Procedure library access is enforced by database policies and security-definer functions (ownership, versioning, publishing); the UI never decides permissions, and public publishing happens only through administrator review.
 - Derive dashboard and draft-report counts from the shared engagement model so workflow changes stay consistent across views.
 - Use a manual reviewer-determined sampling worksheet, not an implied statistical calculator, to avoid unsupported sample-size conclusions.
