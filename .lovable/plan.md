@@ -1,84 +1,102 @@
-# Plan: scope-driven procedure suggestions, approved audit program, and saved audit file
+# مراجعة خبير للقراءة فقط — CFO Insight (الإصدار 4f4d990)
 
-## Decision needed before building
-The project's current rules say audit engagements are synthetic, kept only in page memory, and lost on reload; only the procedure library is saved. This feature saves real engagements and client records. Building it means replacing that rule, so it needs your explicit yes. Safe default if approved:
-- Saved ("live") engagements sit beside the existing demo engagements without replacing them. Demo engagements stay in memory and keep their current tabs.
-- Saved engagements are only visible after sign-in, and the "no real client data" warning stays until a separate security review approves real data.
+لم يُعدَّل أي ملف أو قاعدة بيانات أو إعداد. هذه الوثيقة تقرير مراجعة وخارطة مراحل مقترحة للاعتماد، وليست تنفيذًا.
+التصنيف: **مُتحقَّق** = رأيته اليوم في الكود أو القاعدة. **غير مُتحقَّق** = لا أداة أو دليل لديّ. **فجوة** = ناقص. **توصية** = اقتراح.
 
-Other ambiguities, with recommended defaults:
-1. **"Client/industry" filter.** The library has no client field; it filters on sector. Default: use sector as the industry filter, and do not filter by client (clients are created after approval).
-2. **Draft procedures.** Default: suggestions include approved public procedures plus the workspace's own private procedures in any status except retired. Each one is labelled "Draft — not approved" where that applies, and drafts can't be selected unless they are confirmed with a warning.
-3. **Matching.** Default: a strict match on the chosen filters, shown first. Then an optional "broader matches" section that ignores empty filters and includes "General" sector items. Nothing is ever invented or generated.
-4. **Who approves a program.** Default: workspace owner or editor; viewers can only see it.
-5. **Tax/registration IDs.** Default: optional free-text fields with a "do not enter real identifiers in this prototype" note. Nothing beyond the fields you listed.
+## 1. ملخص تنفيذي
+- الموجود اليوم: مكتبة إجراءات بصلاحيات حقيقية، واعتماد برنامج تدقيق بنسخ ثابتة، وملف تدقيق محفوظ وإعداد عميل. ما بعد الإعداد (أوراق عمل، أدلة، اختبار، مراجعة، تقرير) ما زال تجريبيًا في الذاكرة.
+- لا توجد أي وظيفة محاسبة أو مسك دفاتر.
+- أهم خطر تقني: دور "المستخدم المسجّل" يملك صلاحيات جدولية كاملة (تشمل الحذف والتفريغ TRUNCATE) على كل الجداول، والحماية الفعلية تعتمد على سياسات RLS وحدها. لا ثغرة قراءة مؤكدة، لكنه يخالف مبدأ أقل صلاحية.
+- النسخ الاحتياطي واختبار الاسترجاع والتشفير: غير مُتحقَّق.
 
-## Current state (inspected)
-- `/audit/library` (`src/routes/audit.library.index.tsx`) lists procedures with search and domain/process/sector/test-type filters through `matchesFilters` (`src/lib/procedure-library.ts`). Data access is in `src/components/audit/library/data.ts`.
-- Tables: organizations, organization_members (owner/editor/viewer), user_roles, procedures (public/private, version, review_status), procedure_versions, public_submissions, audit_log, with RLS and security-definer functions (`is_org_member`, `can_edit_org`, `ensure_personal_organization`, `copy_procedure_to_private`).
-- The only "engagement" today is the in-memory demo model (`AuditContext`). `snapshotForEngagement` copies one procedure into a demo engagement.
-- The public library has no rows, so suggestions will often be empty.
+## 2. رحلة التدقيق (داخلي وخارجي) — بمنظور منهجية شركات التدقيق الكبرى
+المرجعية: معايير ISA/IIA العامة (ISA 220/230/300/315/330/500/530/700، ومعايير IIA العالمية 2024). لا ادعاء لأي اعتماد من PwC أو غيرها.
 
-## Phase 1 — Database foundation
-New tables (each gets RLS, an authenticated-only grant and no anonymous access):
-- **audit_clients**: organization_id, legal_name, registration_no, tax_id, industry (sector list), country, address, contacts (JSON list of name/role/email/phone), created_by, timestamps. Unique on (organization_id, lower(legal_name)) to avoid duplicates.
-- **audit_programs**: organization_id, scope (JSON of the chosen filters), status (draft/approved), approved_by, approved_at, idempotency_key (unique per organization), created_by, timestamps.
-- **audit_program_items**: program_id, source_procedure_id, source_visibility (public/private), source_version, source_review_status, snapshot (full procedure content as JSON), position. These rows can never be updated or deleted after approval.
-- **audit_engagements**: organization_id, client_id (optional while in draft), program_id (unique, so one engagement per program), title, engagement_type (external/internal), period_start, period_end, reporting_currency, lead, team (JSON), key_dates (JSON), objectives, scope_notes, status (draft/active), created_by, updated_by, timestamps.
+| المرحلة | البوابة الإلزامية | الحالة الحالية |
+|---|---|---|
+| 1. قبول العميل/الاستمرار | فحص استقلالية وتعارض مصالح وKYC، وموافقة شريك | فجوة |
+| 2. خطاب التكليف والنطاق | خطاب موقّع وشروط | فجوة (حقل نطاق نصي فقط) |
+| 3. فهم المنشأة والمخاطر | تقييم مخاطر على مستوى الإقرار، ونسبة جوهرية | تجريبي في الذاكرة فقط |
+| 4. الأهمية النسبية | حساب موثّق ومعتمد | فجوة |
+| 5. برنامج التدقيق | اعتماد البرنامج وربطه بالمخاطر | **مُتحقَّق**: اعتماد ونسخ ثابتة، بلا ربط بالمخاطر |
+| 6. التنفيذ/العينات | ورقة عينة يحددها المراجع | تجريبي (ورقة يدوية صحيحة المنهج) |
+| 7. الأدلة | رفع آمن، ومصدر، وتاريخ، وتسلسل حيازة | فجوة (أسماء ملفات فقط، لا تخزين) |
+| 8. المراجعة | معدّ ← مراجع ← مدير ← شريك، مع ملاحظات مراجعة مغلقة قبل الإقفال | فجوة في الملفات المحفوظة |
+| 9. الملاحظات | سبب، أثر، توصية، رد الإدارة، متابعة | تجريبي |
+| 10. التقرير | مسودة ← اعتماد ← إصدار مُقفل | تجريبي، مسودات فقط |
+| 11. أرشفة الملف | إقفال بعد 60 يومًا (ISA 230)، ومنع التعديل، والاحتفاظ | فجوة |
 
-Database functions (security definer, caller identity taken from the session):
-- `approve_audit_program(_org, _scope, _procedure_ids[], _idempotency_key)`:
-  - checks `can_edit_org`;
-  - re-reads each procedure under RLS rules (public must be approved; private must be in the same organization);
-  - in one transaction, creates the program, item snapshots and a draft engagement;
-  - on a repeated key, returns the existing engagement instead of creating another;
-  - writes to audit_log;
-  - never changes the source procedures.
-- `save_engagement_draft(...)` and `complete_engagement_setup(...)`: validate the date order and required fields on completion, link or create the client (reusing a match on the same name), and log the change.
+- **الأدوار المطلوبة:** معدّ، مراجع، مدير، شريك/مسؤول جودة، ومراجع EQR اختياري، وعميل خارجي (رفع طلبات فقط). المتاح الآن: owner/editor/viewer على المساحة، و`library_admin`/`library_reviewer` للمكتبة.
+- **سجل التدقيق:** **مُتحقَّق** أن `audit_log` يسجّل اعتماد البرنامج والعميل والإعداد وتعديلات الإجراءات. فجوة: لا يسجّل قيمة قبل/بعد للعميل والملف، ولا الوقت الموحّد لكل خطوة مراجعة، ولا تسلسلًا ضد العبث (hash chain).
+- **إدارة النسخ:** **مُتحقَّق** للإجراءات (`procedure_versions`) وللقطات البرنامج. فجوة: لا نسخ لبيانات العميل والملف.
+- **التدقيق الداخلي والخارجي:** يحتاجان قوالب مختلفة. الداخلي: خطة سنوية مبنية على المخاطر، ومتابعة الإجراءات التصحيحية. الخارجي: رأي ومستويات أهمية نسبية. توصية: حقل نوع التكليف موجود ويمكن أن يقود القوالب.
 
-Policies:
-- Read access for organization members.
-- Direct insert/update only through the functions above; no direct writes to program items.
-- Guard triggers block changes to organization, created_by and snapshots, matching the existing `procedures_guard` pattern.
+## 3. رحلة مسك الدفاتر لمنشأة صغيرة أو مكتب محاسبة
+- **الحالة:** لا شيء مبني (فجوة كاملة). `/startup-xray-intake` محلي فقط ولا يحفظ.
+- **المبادئ الإلزامية قبل أي بناء:**
+  - قيد مزدوج متوازن يُفرض في القاعدة.
+  - القيود المرحّلة لا تُعدَّل، ولا تُصحَّح إلا بقيد عكسي.
+  - إقفال الفترات يمنع الترحيل بأثر رجعي.
+  - العملة الأساسية لكل عميل، مع سعر صرف مخزّن لكل قيد.
+  - الضرائب والرواتب وحدات منفصلة حسب الدولة، تُفعَّل بعد مراجعة مختص محلي (ZATCA، ETA مصر، FTA الإمارات). لا ادعاء امتثال.
+- **تسلسل MVP آمن:**
+  1. تهيئة العميل المحاسبي: إعادة استخدام `audit_clients` أو جدول عملاء مشترك، والسنة المالية، والعملة.
+  2. دليل الحسابات: قوالب قابلة للتعديل، وحسابات لا تُحذف بعد استخدامها.
+  3. أرصدة افتتاحية في قيد متوازن واحد معتمد.
+  4. القيود اليومية: مسودة ← ترحيل عبر دالة قاعدة بيانات تتحقق من التوازن والفترة، مع قيود عكسية.
+  5. ميزان المراجعة وقائمة الدخل والميزانية مشتقة من القيود فقط.
+  6. البنك والتسوية: استيراد CSV ومطابقة يدوية.
+  7. الذمم المدينة والدائنة: فواتير مبسطة تولّد قيودًا.
+  8. إقفال الفترة مع قائمة تحقق ومراجعة واعتماد.
+  9. التصدير CSV/XLSX.
+  10. لاحقًا: رفع المستندات المصدرية (يحتاج تخزينًا آمنًا أولًا)، ثم وحدات الضرائب والرواتب.
 
-## Phase 2 — Suggestions and program approval UI (`/audit/library`)
-- A new "Build audit program" panel reuses the existing filter state, so the list updates instantly with no search button.
-- Each suggestion shows a source badge (public approved / private / draft), version, domain/process/test type and a checkbox.
-- A sticky selection bar shows the count and leads to a review dialog with the selected list and their versions. The user removes items or confirms there.
-- Confirm calls the approve function with a generated idempotency key. The button is disabled while saving, and a retry reuses the same key.
-- Empty states:
-  - no library data at all: explains how to create a private procedure, or submit one for admin approval;
-  - no match: offers "clear filters" and the broader matches.
-- Loading and error states, and an Arabic/English RTL-aware layout, follow the existing `useAuditText` pattern.
+## 4. حوكمة البيانات والتقنية
+### مُتحقَّق
+- RLS مفعّل على الجداول العامة الاثني عشر كلها.
+- لا صلاحيات لدور المجهول (anon) على أي جدول.
+- قراءة العملاء والملفات والبرامج مقيدة بعضوية المؤسسة (`is_org_member`).
+- لا سياسات INSERT/UPDATE/DELETE على `audit_clients` و`audit_engagements` و`audit_programs` و`audit_program_items` و`audit_log` و`organization_members` و`user_roles`، فالكتابة تمر فقط عبر دوال SECURITY DEFINER تتحقق من `can_edit_org` أو `has_role`.
+- كل دوال SECURITY DEFINER تثبّت `search_path=public`، وتنفيذها متاح للمستخدم المسجّل فقط. `reserve_business_xray_ai` للخادم فقط، وجدولها `business_xray_ai_guard` مقفل.
+- التسجيل العام مغلق والدخول بالدعوة. الترقية الذاتية للأدوار ممنوعة، إذ لا سياسات كتابة على `user_roles`.
+- لا مخازن ملفات (storage buckets): صفر.
+- الاعتماد المكرر محمي بمفتاح idempotency وقيد فريد.
+- الملفات المعنية: `drizzle/migrations/*`، `src/lib/audit-files.ts`، `src/lib/procedure-library.ts`، `src/components/audit/program/ProgramBuilder.tsx`، `src/routes/audit.files.*`، `src/routes/api.public.business-xray-helper.ts`.
 
-## Phase 3 — Engagement setup flow
-- A new route `/audit/files/$engagementId/setup`: a three-step form (Client → Engagement → Team and dates), with "Save draft" at every step and "Complete setup" at the end.
-- The client step either picks an existing workspace client or creates a new one.
-- A new route `/audit/files` lists saved engagements: status, client, period, number of procedures and last updated.
-- A new route `/audit/files/$engagementId` shows the overview and the read-only approved program snapshot, plus placeholders for workpapers, testing, evidence, findings, review and reports (not built now).
-- The audit sidebar gets a "Saved audit files" link; the demo engagements remain unchanged.
+### فجوات ومخاطر (حسب الأولوية)
+1. **عالٍ — صلاحيات زائدة:** المستخدم المسجّل يملك `arwdDxtm` (تشمل DELETE وTRUNCATE وTRIGGER) على كل الجداول. TRUNCATE لا يخضع لـRLS. هذه الصلاحية غير مكشوفة عبر واجهة البيانات العادية، لكنها خطر دفاع-في-العمق. توصية: سحب كل الصلاحيات والإبقاء على SELECT فقط حيث توجد سياسة قراءة، وعلى INSERT/UPDATE/DELETE لـ`procedures` فقط.
+2. **عالٍ — ثبات اللقطات والسجل:** عدم تعديل `audit_program_items` و`audit_log` يعتمد على غياب السياسات فقط، ولا trigger يمنع UPDATE/DELETE (**مُتحقَّق**: لا triggers عليهما). توصية: trigger يرفض أي تعديل أو حذف حتى من مالك القاعدة، مع سحب الصلاحيات.
+3. **عالٍ — النسخ الاحتياطي والاسترجاع:** غير مُتحقَّق. لا أداة تقرأ جرد النسخ. توصية: افتح More ← Database ← Manage ← Backups وسجّل آخر توقيت UTC. نفّذ تصديرًا واسترجاعًا تجريبيًا في مشروع منفصل، ووثّق النتيجة. لا يوجد استرجاع لحظة زمنية (PITR).
+4. **متوسط — دورة حياة المستخدم:** لا واجهة لدعوة الأعضاء أو إزالتهم أو تغيير أدوارهم، ولا مراجعة دورية للصلاحيات، ولا انتهاء لحسابات التجربة. الحساب التجريبي `editor` ما زال نشطًا. توصية: دوال إدارة العضوية للمالك، وسجل لها، وتاريخ انتهاء للحسابات المؤقتة.
+5. **متوسط — الاحتفاظ والحذف والتصدير:** لا مسار لحذف عميل أو ملف أو تصديره أو أرشفته، ولا سياسة احتفاظ. توصية: أرشفة ناعمة بدل الحذف، وتصدير يملكه المالك، وسياسة احتفاظ مكتوبة.
+6. **متوسط — رفع الملفات:** غير موجود. قبل بناء الأدلة يلزم: مخزن خاص، ومسارات بمعرّف المؤسسة، وسياسات storage بالعضوية، وقيود نوع وحجم، وروابط موقّعة قصيرة العمر، وhash لكل ملف. فحص الفيروسات غير متاح افتراضيًا.
+7. **متوسط — قراءة السجل:** `audit_log` لا يقرأه إلا `library_admin` على مستوى المنصة كلها، ولا يرى المالك سجل مؤسسته. وحقل السجل لا يحمل `organization_id`.
+8. **منخفض — تفاصيل السجل:** لا قيم قبل/بعد للعميل والملف.
+9. **منخفض — تحقق البيانات:** أطوال محدودة في الدوال، لكن لا تحقق من صيغة البريد وجهات الاتصال، ولا تحقق `period_end >= period_start`.
+10. **منخفض — المصادقة:** لا مصادقة ثنائية (MFA) ولا إعداد مُتحقَّق لمهلة الجلسة. مكافحة البريد المسرّب غير مُتحقَّقة.
 
-## Validation
-Zod schemas for the client and engagement match the database checks:
-- Required on completion: legal name, title, type, period dates with end after start, and currency (SAR/AED/EGP/USD/EUR/other).
-- Drafts accept partial data.
+### غير مُتحقَّق صراحةً
+- التشفير أثناء التخزين والنقل.
+- خطة النسخ الاحتياطي واختبار الاسترجاع.
+- إعدادات البريد وSMTP.
+- سجل migrations المطبّقة: الملفات موجودة في `drizzle/migrations`، لكني لم أقرأ جدول السجل.
+- لم يُجرَ أي اختبار اختراق.
 
-## Tests
-- Unit tests: suggestion matching (strict, broader, empty library), draft labelling, form schemas and date order.
-- A database permission script, rolled back after running, with two workspaces and owner/editor/viewer users. It checks:
-  - a viewer cannot approve;
-  - another workspace cannot read or approve clients, programs or engagements;
-  - a draft public procedure, or another workspace's private procedure, is rejected;
-  - a repeated idempotency key returns the same engagement;
-  - snapshots cannot be changed;
-  - source procedure status and version are unchanged;
-  - anonymous users are denied;
-  - an audit log entry is written.
-- Typecheck, build, the focused Vitest files, and a Playwright walkthrough with simulated responses plus a signed-in check if a session is available.
+## 5. المراحل المقترحة للقرار
+1. **المرحلة A — تقوية (أولوية فورية، صغيرة):**
+   - سحب الصلاحيات الزائدة.
+   - triggers ثبات للقطات والسجل.
+   - `organization_id` في السجل، وسجل قراءة للمالك.
+   - تحقق التواريخ.
+   - توثيق أدلة النسخ الاحتياطي واختبار استرجاع.
+2. **المرحلة B — إدارة الأعضاء:** دعوة/إزالة/دور عبر دوال آمنة، وانتهاء الحسابات المؤقتة.
+3. **المرحلة C — تدقيق: قبول العميل وخطاب التكليف والأهمية النسبية والمخاطر المحفوظة**، مع بوابات اعتماد.
+4. **المرحلة D — تخزين أدلة آمن**، ثم أوراق العمل وسلسلة المراجعة (معدّ/مراجع) وملاحظات المراجعة.
+5. **المرحلة E — الملاحظات والتقرير وإقفال الملف وأرشفته.**
+6. **المرحلة F — نواة المحاسبة** (الخطوات 1–5 من القسم 3)، ثم البنك والذمم والإقفال، ثم الضرائب والرواتب حسب الدولة.
 
-## Non-goals
-Workpapers, test execution, evidence upload, findings, review, reporting, AI suggestions, client portal access, importing PDF or KnowledgeLeader content, changes to advisory pages, publishing or deploying, and broad refactors or formatting.
-
-## Technical notes
-- Migration added through the database migration tool; types regenerated.
-- AGENTS.md: replace the "demo engagements in memory only" rule with a rule that keeps demo engagements in memory and saves live audit files to the database, only after your approval.
-- Files touched: `src/routes/audit.library.index.tsx`, `src/lib/procedure-library.ts`, `src/components/audit/library/data.ts`, `src/components/audit/AuditShell.tsx` (sidebar link), plus new `src/components/audit/program/*`, `src/lib/audit-files.ts`, `src/routes/audit.files.*.tsx`, tests under `src/test/` and `supabase/tests/`.
+## قرارات مطلوبة منك
+- اعتماد المرحلة A قبل أي ميزة جديدة: موصى به.
+- هل المحاسبة منتج لنفس مساحات العمل والعملاء، أم منفصل؟
+- أي دولة أولًا لوحدات الضرائب؟
+- سياسة الاحتفاظ بالبيانات (المدة) وحق حذف العميل.
