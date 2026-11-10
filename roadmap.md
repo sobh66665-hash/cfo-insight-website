@@ -22,7 +22,7 @@
 - [x] Entry link from Business X-Ray page; focused tests and mobile walkthrough.
 - Limitations: nothing is saved or sent; "Save and return" is a non-functional label; files are held in page memory only, never uploaded or read. Real intake needs consent, secure storage, access control and retention rules before use.
 # Procedure library (phases 1–2, /audit/library)
-- [x] Email sign-in at /auth; personal workspace created per account.
+- [x] Invitation-only email sign-in at /auth (public sign-up off), /reset-password for invite and reset links; personal workspace created automatically for each new account.
 - [x] Database: roles, organizations, procedures (public/private), version history, audit log, public submissions with admin-only approval, copy-to-private.
 - [x] Library list with search/filters, detail page, private create/edit/delete, suggest-for-public, admin review queue, fixed copy into demo engagement.
 - [ ] First library administrator: assign manually after you create your account (blocked on your account).

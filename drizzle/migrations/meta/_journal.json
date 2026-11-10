@@ -15,6 +15,20 @@
       "when": 1794337808756,
       "tag": "0001_procedure_library_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794338018045,
+      "tag": "0002_personal_org_on_signup",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794338080093,
+      "tag": "0003_revoke_anon_library_access",
+      "breakpoints": true
     }
   ]
 }

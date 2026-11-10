@@ -1,0 +1,3 @@
+REVOKE ALL ON public.user_roles, public.organizations, public.organization_members, public.procedures, public.procedure_versions, public.audit_log, public.public_submissions FROM anon;
+REVOKE EXECUTE ON FUNCTION public.has_role(uuid, public.app_role), public.is_org_member(uuid, uuid), public.can_edit_org(uuid, uuid) FROM anon, public;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role), public.is_org_member(uuid, uuid), public.can_edit_org(uuid, uuid) TO authenticated;
