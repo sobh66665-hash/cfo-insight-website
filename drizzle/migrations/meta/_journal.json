@@ -36,6 +36,13 @@
       "when": 1794340326036,
       "tag": "0004_audit_programs_and_saved_engagements",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794341178323,
+      "tag": "0005_a1_least_privilege_grants",
+      "breakpoints": true
     }
   ]
 }
