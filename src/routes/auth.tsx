@@ -31,7 +31,7 @@ function AuthPage() {
       const em = z.string().trim().email().safeParse(form['email']);
       if (!em.success) { setMsg({ tone: 'error', text: t('Enter a valid email.', 'أدخل بريدًا صحيحًا.') }); return; }
       setBusy(true); const { error } = await supabase.auth.resetPasswordForEmail(em.data, { redirectTo: `${window.location.origin}/reset-password` }); setBusy(false);
-      setMsg(error ? { tone: 'error', text: error.message } : { tone: 'ok', text: t('If this account exists, a reset link has been sent.', 'إن كان الحساب موجودًا فقد أُرسل رابط إعادة التعيين.') }); return;
+      void error; setMsg({ tone: 'ok', text: t('If this account exists, a reset link has been sent. If nothing arrives, wait a few minutes and try again.', 'إن كان الحساب موجودًا فقد أُرسل رابط إعادة التعيين. إن لم يصل شيء فانتظر بضع دقائق ثم أعد المحاولة.') }); return;
     }
     const parsed = schema.safeParse(form);
     if (!parsed.success) { setMsg({ tone: 'error', text: t('Enter a valid email and a password of at least 8 characters.', 'أدخل بريدًا صحيحًا وكلمة مرور من 8 أحرف على الأقل.') }); return; }
