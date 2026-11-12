@@ -242,34 +242,93 @@ export type Database = {
           },
         ]
       }
+      audit_program_requests: {
+        Row: {
+          confirm_unreviewed: boolean
+          id: string
+          idempotency_key: string
+          organization_id: string
+          prepared_at: string
+          prepared_by: string
+          procedure_ids: string[]
+          procedure_versions: Json
+          scope: Json
+          title: string
+        }
+        Insert: {
+          confirm_unreviewed: boolean
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          prepared_at?: string
+          prepared_by: string
+          procedure_ids: string[]
+          procedure_versions: Json
+          scope: Json
+          title: string
+        }
+        Update: {
+          confirm_unreviewed?: boolean
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          prepared_at?: string
+          prepared_by?: string
+          procedure_ids?: string[]
+          procedure_versions?: Json
+          scope?: Json
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_program_requests_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_programs: {
         Row: {
+          active_member_count: number | null
+          approval_reason: string | null
+          approval_type: string | null
           approved_at: string
           approved_by: string
           created_at: string
           id: string
           idempotency_key: string
           organization_id: string
+          prepared_by: string | null
           scope: Json
           status: string
         }
         Insert: {
+          active_member_count?: number | null
+          approval_reason?: string | null
+          approval_type?: string | null
           approved_at?: string
           approved_by: string
           created_at?: string
           id?: string
           idempotency_key: string
           organization_id: string
+          prepared_by?: string | null
           scope?: Json
           status?: string
         }
         Update: {
+          active_member_count?: number | null
+          approval_reason?: string | null
+          approval_type?: string | null
           approved_at?: string
           approved_by?: string
           created_at?: string
           id?: string
           idempotency_key?: string
           organization_id?: string
+          prepared_by?: string | null
           scope?: Json
           status?: string
         }
@@ -343,6 +402,7 @@ export type Database = {
           id: string
           is_personal: boolean
           name: string
+          separation_required: boolean
         }
         Insert: {
           created_at?: string
@@ -350,6 +410,7 @@ export type Database = {
           id?: string
           is_personal?: boolean
           name: string
+          separation_required?: boolean
         }
         Update: {
           created_at?: string
@@ -357,6 +418,7 @@ export type Database = {
           id?: string
           is_personal?: boolean
           name?: string
+          separation_required?: boolean
         }
         Relationships: []
       }
@@ -577,6 +639,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      active_audit_member: {
+        Args: { _org: string; _user: string }
+        Returns: boolean
+      }
       approve_audit_program: {
         Args: {
           _confirm_unreviewed: boolean
@@ -588,6 +654,8 @@ export type Database = {
         }
         Returns: string
       }
+      audit_active_member_count: { Args: { _org: string }; Returns: number }
+      audit_approval_policy: { Args: { _org: string }; Returns: Json }
       can_edit_org: { Args: { _org: string; _user: string }; Returns: boolean }
       copy_procedure_to_private: {
         Args: { _procedure_id: string }
@@ -602,6 +670,17 @@ export type Database = {
         Returns: boolean
       }
       is_org_member: { Args: { _org: string; _user: string }; Returns: boolean }
+      prepare_audit_program: {
+        Args: {
+          _confirm_unreviewed: boolean
+          _idempotency_key: string
+          _org: string
+          _procedure_ids: string[]
+          _scope: Json
+          _title: string
+        }
+        Returns: string
+      }
       reserve_business_xray_ai: { Args: never; Returns: Json }
       review_public_submission: {
         Args: { _approve: boolean; _note: string; _submission_id: string }

@@ -28,6 +28,8 @@
 - [ ] First library administrator: assign manually after you create your account (blocked on your account).
 - Not done: Google sign-in; engagement snapshots stored in the database (demo engagements stay in memory); category reference tables.
 # Audit program builder and saved audit files (approved 2026-11-10)
+- [x] Enforce documented solo approval and multi-member separation; bilingual approval history, immutable requests and rollback-only database checks (19/19).
+- [ ] Verify two-session approval/membership race and signed-in bilingual approval flow (blocked: test connection lacks Auth privileges; no matching requester session).
 - [x] Database: clients, approved programs with fixed procedure copies, saved engagements; workspace-only access; safe repeat-click handling.
 - [x] Library: automatic suggestions from filters, multi-select, review and approve program (no library status change).
 - [x] Saved audit files list, setup steps with draft saves, client match choice, Complete setup.

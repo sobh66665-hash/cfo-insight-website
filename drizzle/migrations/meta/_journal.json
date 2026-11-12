@@ -50,6 +50,13 @@
       "when": 1794341375789,
       "tag": "0006_a2_immutable_audit_records",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794472885896,
+      "tag": "0007_audit_solo_approval_separation",
+      "breakpoints": true
     }
   ]
 }

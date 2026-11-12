@@ -17,3 +17,4 @@
 - Keep the Business X-Ray offer in its own advisory route with shared bilingual copy and a reusable discovery teaser; reuse the existing enquiry routes without adding submission handling.
 - Business X-Ray AI selects a strict approved-answer topic; render only existing bilingual page text, never generated advice. Keep questions ephemeral and persist only server-private availability/throttle state to prevent repeated blocked AI calls.
 - Database grants are explicit least-privilege per migration (schema defaults no longer auto-grant anon/authenticated); browsers get SELECT only, plus direct writes only on private procedures, so all other writes stay inside membership-checked definer functions.
+- Audit approval uses immutable database-prepared requests, version checks and a shared membership/Auth advisory lock; a monotonic organization latch prevents regaining solo approval by temporarily disabling colleagues.
