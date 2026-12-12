@@ -1,0 +1,33 @@
+name: Block tracked environment files
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: env-file-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Reject tracked environment files
+        shell: bash
+        run: |
+          set -euo pipefail
+          bad_files="$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' || true)"
+          if [[ -n "$bad_files" ]]; then
+            echo "::error::Tracked environment files are prohibited:"
+            printf '%s\n' "$bad_files"
+            exit 1
+          fi
+          echo "PASS: no tracked environment files other than .env.example."
