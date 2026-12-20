@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { checkFinvariantStatements, describeFinvariantSchema } from "@/lib/financial-integrity/finvariant";
 import { handleFinvariantMcp } from "@/lib/financial-integrity/mcp.server";
