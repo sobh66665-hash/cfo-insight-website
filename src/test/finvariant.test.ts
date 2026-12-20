@@ -1,12 +1,13 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { checkFinvariantStatements, describeFinvariantSchema } from "@/lib/financial-integrity/finvariant";
 import { handleFinvariantMcp } from "@/lib/financial-integrity/mcp.server";
 
 const validStatements = {
   periods: ["FY2025"],
-  income_statement: { FY2025: { revenue: 1000, cogs: 400, gross_profit: 600, operating_expenses: 300, operating_income: 300, other_income: 0, interest_expense: 0, pretax_income: 300, tax: 60, net_income: 240 } },
-  balance_sheet: { FY2025: { cash: 100, total_current_assets: 500, total_non_current_assets: 500, total_assets: 1000, total_current_liabilities: 200, total_non_current_liabilities: 200, total_liabilities: 400, common_stock: 100, retained_earnings: 500, total_equity: 600 } },
-  cash_flow: { FY2025: { cfo: 100, cfi: -40, cff: -30, net_change_in_cash: 30, beginning_cash: 70, ending_cash: 100, net_income: 240 } },
+  income_statement: { FY2025: { revenue: 1000, cogs: 400, gross_profit: 600, operating_expenses: 300, operating_income: 300, other_income: 0, interest_expense: 0, pretax_income: 300, tax: 60, net_income: 240, depreciation_amortization: 10 } },
+  balance_sheet: { FY2025: { cash: 100, accounts_receivable: 400, total_current_assets: 500, ppe_net: 500, total_non_current_assets: 500, total_assets: 1000, total_current_liabilities: 200, total_non_current_liabilities: 200, total_liabilities: 400, common_stock: 100, retained_earnings: 500, total_equity: 600 } },
+  cash_flow: { FY2025: { net_income: 240, depreciation_amortization: 10, change_in_working_capital: -150, cfo: 100, cfi: -40, cff: -30, net_change_in_cash: 30, beginning_cash: 70, ending_cash: 100 } },
 };
 
 describe("Finvariant-compatible integrity engine", () => {
