@@ -261,10 +261,10 @@ export function checkFinvariantStatements(input: unknown): IntegrityReport {
         cash["ending_cash"]! - cash["beginning_cash"]!, cash["net_change_in_cash"]!, absTol, relTol);
     if ("ending_cash" in cash && "cash" in balance)
       addCheck(findings, "CASH.ending_ties", "cash flow ending cash = balance sheet cash", "BS/CF", period,
-        balance.cash!, cash["ending_cash"]!, absTol, relTol);
+        balance["cash"]!, cash["ending_cash"]!, absTol, relTol);
     if (previousBalance && "beginning_cash" in cash && "cash" in previousBalance)
       addCheck(findings, "CASH.beginning_ties", "beginning cash = prior period balance sheet cash", "BS/CF", period,
-        previousBalance.cash!, cash["beginning_cash"]!, absTol, relTol);
+        previousBalance["cash"]!, cash["beginning_cash"]!, absTol, relTol);
     if ("net_income" in income && "net_income" in cash)
       addCheck(findings, "ART.net_income", "net income agrees between income statement and cash flow", "IS/CF", period,
         income["net_income"]!, cash["net_income"]!, absTol, relTol);
