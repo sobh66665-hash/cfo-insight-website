@@ -76,8 +76,8 @@ export async function handleFinvariantMcp(request: Request): Promise<Response> {
     case "tools/list":
       return rpc(id, { tools });
     case "tools/call": {
-      const name = params.name;
-      const args = params.arguments ?? {};
+      const name = params["name"];
+      const args = params["arguments"] ?? {};
       if (name === "describe_schema") {
         return rpc(id, { content: [{ type: "text", text: JSON.stringify(describeFinvariantSchema()) }], structuredContent: describeFinvariantSchema() });
       }
