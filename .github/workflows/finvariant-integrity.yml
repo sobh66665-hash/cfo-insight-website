@@ -39,6 +39,8 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Run integrity adapter tests
         run: bun run test -- src/test/finvariant.test.ts
+      - name: Build to refresh generated route types
+        run: bun run build
       - name: Type-check
         run: bunx tsc --noEmit
       - name: Lint changed implementation
