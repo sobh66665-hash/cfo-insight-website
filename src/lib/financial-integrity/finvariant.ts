@@ -191,20 +191,20 @@ export function describeFinvariantSchema() {
 
 export function checkFinvariantStatements(input: unknown): IntegrityReport {
   if (!isRecord(input)) throw new Error("Input must be a JSON object.");
-  const periodsRaw = input.periods;
+  const periodsRaw = input["periods"];
   if (!Array.isArray(periodsRaw) || periodsRaw.length === 0 || !periodsRaw.every((p) => typeof p === "string" && p.trim().length > 0))
     throw new Error("periods must be a non-empty array of period labels.");
   const periods = periodsRaw as string[];
   if (new Set(periods).size !== periods.length) throw new Error("periods must be unique.");
-  const absTol = input.abs_tol === undefined ? 0.5 : input.abs_tol;
-  const relTol = input.rel_tol === undefined ? 1e-4 : input.rel_tol;
+  const absTol = input["abs_tol"] === undefined ? 0.5 : input["abs_tol"];
+  const relTol = input["rel_tol"] === undefined ? 1e-4 : input["rel_tol"];
   if (typeof absTol !== "number" || !Number.isFinite(absTol) || absTol < 0 ||
       typeof relTol !== "number" || !Number.isFinite(relTol) || relTol < 0)
     throw new Error("abs_tol and rel_tol must be finite non-negative numbers.");
   const known = new Set(periods);
-  const is = validateTable("income_statement", input.income_statement, IS_FIELDS, known);
-  const bs = validateTable("balance_sheet", input.balance_sheet, BS_FIELDS, known);
-  const cf = validateTable("cash_flow", input.cash_flow, CF_FIELDS, known);
+  const is = validateTable("income_statement", input["income_statement"], IS_FIELDS, known);
+  const bs = validateTable("balance_sheet", input["balance_sheet"], BS_FIELDS, known);
+  const cf = validateTable("cash_flow", input["cash_flow"], CF_FIELDS, known);
   const findings: Finding[] = [];
 
   for (let i = 0; i < periods.length; i += 1) {
@@ -241,7 +241,7 @@ export function checkFinvariantStatements(input: unknown): IntegrityReport {
     }
     if (["total_assets", "total_liabilities", "total_equity"].every((key) => key in balance))
       addCheck(findings, "EQ.accounting_equation", "assets = liabilities + equity", "BS", period,
-        balance.total_liabilities! + balance.total_equity!, balance.total_assets!, absTol, relTol);
+        balance["total_liabilities"]! + balance["total_equity"]!, balance["total_assets"]!, absTol, relTol);
 
     for (const [subtotal, items] of Object.entries(CF_SECTIONS)) {
       if (!(subtotal in cash)) continue;
@@ -255,27 +255,27 @@ export function checkFinvariantStatements(input: unknown): IntegrityReport {
     }
     if (["cfo", "cfi", "cff", "net_change_in_cash"].every((key) => key in cash))
       addCheck(findings, "FOOT.cf.net_change", "net change in cash = cfo + cfi + cff + fx_effect", "CF", period,
-        cash.cfo! + cash.cfi! + cash.cff! + (cash.fx_effect ?? 0), cash.net_change_in_cash!, absTol, relTol);
+        cash["cfo"]! + cash["cfi"]! + cash["cff"]! + (cash["fx_effect"] ?? 0), cash["net_change_in_cash"]!, absTol, relTol);
     if (["net_change_in_cash", "beginning_cash", "ending_cash"].every((key) => key in cash))
       addCheck(findings, "CASH.net_change_ties", "net change = ending cash - beginning cash", "CF", period,
-        cash.ending_cash! - cash.beginning_cash!, cash.net_change_in_cash!, absTol, relTol);
+        cash["ending_cash"]! - cash["beginning_cash"]!, cash["net_change_in_cash"]!, absTol, relTol);
     if ("ending_cash" in cash && "cash" in balance)
       addCheck(findings, "CASH.ending_ties", "cash flow ending cash = balance sheet cash", "BS/CF", period,
-        balance.cash!, cash.ending_cash!, absTol, relTol);
+        balance.cash!, cash["ending_cash"]!, absTol, relTol);
     if (previousBalance && "beginning_cash" in cash && "cash" in previousBalance)
       addCheck(findings, "CASH.beginning_ties", "beginning cash = prior period balance sheet cash", "BS/CF", period,
-        previousBalance.cash!, cash.beginning_cash!, absTol, relTol);
+        previousBalance.cash!, cash["beginning_cash"]!, absTol, relTol);
     if ("net_income" in income && "net_income" in cash)
       addCheck(findings, "ART.net_income", "net income agrees between income statement and cash flow", "IS/CF", period,
-        income.net_income!, cash.net_income!, absTol, relTol);
-    const netIncome = income.net_income ?? cash.net_income;
+        income["net_income"]!, cash["net_income"]!, absTol, relTol);
+    const netIncome = income["net_income"] ?? cash["net_income"];
     if (previousBalance && "retained_earnings" in balance && "retained_earnings" in previousBalance && netIncome !== undefined)
       addCheck(findings, "ART.retained_earnings", "retained earnings = prior + net income + signed dividends paid", "BS", period,
-        previousBalance.retained_earnings! + netIncome + (cash.dividends_paid ?? 0),
-        balance.retained_earnings!, absTol, relTol);
+        previousBalance["retained_earnings"]! + netIncome + (cash["dividends_paid"] ?? 0),
+        balance["retained_earnings"]!, absTol, relTol);
     if ("depreciation_amortization" in cash && "depreciation_amortization" in income)
       addCheck(findings, "ART.depreciation", "depreciation agrees between income statement and cash flow", "IS/CF", period,
-        income.depreciation_amortization!, cash.depreciation_amortization!, absTol, relTol, "warning");
+        income["depreciation_amortization"]!, cash["depreciation_amortization"]!, absTol, relTol, "warning");
   }
 
   const counts = {
