@@ -25,7 +25,7 @@ No application behavior is marked PASS from source inspection alone. Runtime and
 | Insights | `src/routes/insights.index.tsx` | Search and category filtering are implemented in client state; demo articles are labelled as samples in both languages. Search behavior and article routes were not executed. |
 | Contact | `src/routes/contact.tsx` | Validation and simulated completion state are present. The page explicitly says messages are not sent or stored in this preview. No delivery integration is evidenced. |
 | Client brief | `src/routes/client-brief.tsx` | Three-step form, per-step validation and consent checkbox are present. The page warns users not to enter confidential financial data and states that nothing is transmitted or saved. No secure intake/storage exists in the inspected implementation. |
-| Client sign-in / account preview | `src/routes/login.tsx`, `src/routes/account.tsx` | Both pages clearly state authentication and client data are not active. The sign-in form does not authenticate users; the account page is a static layout preview. |
+| Public client sign-in / account preview | `src/routes/login.tsx`, `src/routes/account.tsx` | These two public pages clearly state sign-in is not active in the displayed journey and that no client data is loaded/stored; the sign-in form only validates fields locally and the account page is a static layout preview. This does not certify other invitation or password-recovery routes. |
 | Privacy / terms | `src/routes/privacy.tsx`, `src/routes/terms.tsx` | Both are visibly draft templates with unresolved placeholders. They are not complete legal documents. |
 
 ## Findings and recommended handling
@@ -64,7 +64,7 @@ No application behavior is marked PASS from source inspection alone. Runtime and
 
 - Read-only inspection of the files listed above; no source changes to the application.
 - No browser session or real form submission was executed.
-- No external email, database, authentication or payment service was called.
+- No external email, database, authentication or payment service was called. Separate invitation/password-recovery routes were not included in this bounded public-journey review.
 - No production or customer data was accessed.
 - No claim of legal compliance, security clearance, production readiness or successful end-to-end operation is made.
 
