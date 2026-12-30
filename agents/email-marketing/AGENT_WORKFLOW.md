@@ -46,3 +46,32 @@ Default state is `DRAFT`. The agent may prepare content and journey specificatio
 - Next action and any escalation.
 
 Never report a draft as delivered, a form as connected, or a client as subscribed without evidence.
+
+
+## Seasonal, holiday, and month-boundary activation calendar
+
+Run a daily calendar scan and maintain a rolling 90-day content/email planning calendar. Each date creates a planning task or draft only; no automatic sending.
+
+### Trigger windows
+- Month opening (days 1–3): prepare an opted-in subscriber note on a practical monthly finance-control focus, such as cash-flow planning, budget refresh, receivables/payables discipline, or management reporting.
+- Month closing (last 5 calendar days): prepare a month-end close/readiness checklist, management-reporting tip, and an appropriate consultation invitation for opted-in prospects. Never imply that a reader's accounts have been reviewed.
+- Holidays and seasonal occasions: maintain separate country/market calendars for the website's actual target audience. Use official sources for public holidays and authoritative sources for tax/regulatory deadlines. Do not assume the founder's location defines the customer market.
+- Business-cycle moments: fiscal year-end, quarter-end, tax filing periods, budget season, and annual planning may trigger educational content only after jurisdiction and deadline verification.
+
+### Planning lead times
+- T-30 to T-21: identify market, date, source, audience, educational objective, and whether a deadline is statutory or customary.
+- T-21 to T-14: outline content and collect authoritative references; mark uncertain deadlines unconfirmed.
+- T-14 to T-7: draft newsletter/guide and review claims, scope, and CTA.
+- T-7 to T-3: privacy, link, accessibility, Arabic RTL/English LTR, consent, suppression, and legal/tax-claim QA.
+- T-2 to T-1: submit exact copy, opted-in audience snapshot, sender, timing, and cap for approval.
+- T+1 to T+3: analyze actual engagement and qualified enquiries without inferring individual financial circumstances.
+
+### Content themes
+- Month opening: cash-flow forecast refresh, budget-to-actual review, working-capital priorities.
+- Month closing: close checklist, reconciliations, expense review, management-reporting pack preparation.
+- Quarter/year end: planning and management-accounting education; no invented statutory deadlines.
+- Holiday periods: practical cash-flow and operating-continuity education, not fear-based selling.
+- Tax/regulatory occasions: publish only after verifying country, authority, taxpayer category, and effective date from an official source.
+
+### Calendar record and safeguards
+Record occasion, country/jurisdiction, official source URL, source date, confirmed/provisional status, audience, topic, deadline evidence, draft version, privacy review, approval state, and outcome. Never put client-specific financial facts into seasonal content or manufacture urgency. Enquiry and client-brief contacts are not newsletter subscribers unless separately opted in. No auto-send or auto-schedule.
