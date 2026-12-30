@@ -1,4 +1,5 @@
 """Validate that a project execution SOP includes its mandatory control sections."""
+# SOP boundary assertions are deliberately maintained in the workflow configuration.
 from pathlib import Path
 import argparse
 import sys
