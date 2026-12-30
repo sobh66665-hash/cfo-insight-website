@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-30  
 **Branch:** `review/cfo-website-journeys-2026-12-30`  
-**Baseline:** `main` at the time of review  
+**Baseline:** `main` at `2b7a66f4cc213341000f97108d39fcf1bbae148d`  
 **Review type:** Read-only source inspection  
 **Scope:** Existing public website journeys and preview-state disclosures only.  
 **Not performed:** Browser/device execution, visual regression, automated test execution, database inspection, external-service calls, or application code changes.
