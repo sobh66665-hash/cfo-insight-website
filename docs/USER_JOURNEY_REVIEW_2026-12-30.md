@@ -50,7 +50,12 @@ No application behavior is marked PASS from source inspection alone. Runtime and
 **Evidence:** `LangProvider` reads saved language from local storage in a client effect and updates the document language/direction in a separate effect; the root HTML shell initially declares English/LTR.  
 **Recommendation:** Test first-load and returning Arabic sessions for direction/layout flash. If observed, use a hydration-safe language initialization strategy. This is a source-level risk, not a confirmed runtime defect.
 
-### F5 — Responsive and accessibility behavior is not yet evidenced
+### F5 — Client-brief validation feedback needs an accessibility check
+**Severity:** Medium.  
+**Evidence:** Client-brief fields set `aria-invalid` and `aria-describedby` and render field-level error text, but the inspected form has no form-level live error summary or explicit focus movement to the first invalid field. The contact form does use a form-level `role="alert"` for validation failure.  
+**Recommendation:** Verify actual screen-reader announcements and keyboard behavior. If errors are not announced predictably, add an accessible error summary/live region and focus the first invalid field after validation.
+
+### F6 — Responsive and accessibility behavior is not yet evidenced
 **Severity:** Medium until tested.  
 **Evidence:** Source includes semantic landmarks, labels, error text, skip link and mobile navigation state. Source inspection cannot prove actual focus visibility, contrast, keyboard flow, zoom behavior, RTL alignment or assistive-technology output.  
 **Recommendation:** Run a browser/device checklist on desktop and mobile in both languages, including keyboard-only and 200% zoom checks, then attach screenshots or recordings to the exact tested commit.
