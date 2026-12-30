@@ -80,3 +80,8 @@ No application behavior is marked PASS from source inspection alone. Runtime and
 - [ ] Exact commit, browser/device, screenshots and results are recorded.
 
 **Disposition:** Source review completed; runtime journey verification remains **NOT_RUN**. This report proposes no application-code change.
+
+
+## Source freshness limitation
+
+The AI Control Tower's later CFO app SHA `d91bfe18678d05177aa655c3a1212da1d0b40f1e` was not found by exact-commit lookup in this repository or connected GitHub search. This review is limited to the connected repository baseline `2b7a66f4cc213341000f97108d39fcf1bbae148d` and is not verified against that later app state. No Lovable project or database was accessed as part of this source-only review.
