@@ -1,4 +1,4 @@
-name: Execution Handover Timebox KPI SOP Validation
+name: Execution Handover Timebox KPI SOP Validation (v2)
 on:
   push:
     branches: [main, "ops/**"]
