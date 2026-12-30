@@ -77,7 +77,7 @@ Record exact title, publisher, edition/version, jurisdiction, official URL, sect
 
 - No deliverable is accepted without linked artifact and reproducible evidence.
 - The executor cannot be their own reviewer.
-- No external outreach, paid spend, customer-data export, billing action, production mutation or legal/commercial commitment is authorized by this SOP.
+- No external outreach, paid spend, customer-data export, billing action, production mutation, publishing/deployment or legal/commercial commitment is authorized by this SOP.
 - Preserve existing project boundaries and approvals.
 - Report actual work only; separate facts, inferences, assumptions and unknowns.
 - Daily reports: completed, attempted, blocked, proposed; time planned/actual; handovers pending; KPI values and evidence; next owner and deadline.
