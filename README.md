@@ -67,3 +67,8 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+
+## Email marketing requirements (draft-only)
+
+See [Email Marketing Operating System](docs/email-marketing/EMAIL_MARKETING_OPERATING_SYSTEM.md) for enquiry acknowledgements, separate newsletter opt-in, educational campaigns, privacy safeguards, and future provider requirements. No email sending or external integration is enabled by this document.
