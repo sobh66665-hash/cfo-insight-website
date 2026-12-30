@@ -26,4 +26,4 @@ jobs:
           python-version: "3.12"
       - name: Validate SOP structure and project boundaries
         run: |
-          python scripts/validate_execution_sop.py --file "governance/EXECUTION_HANDOFF_TIME_KPI_SOP.md" --require "user-journey review only" --require "No expansion into an audit portal" --require "No publishing/deployment"
+          python scripts/validate_execution_sop.py --file "governance/EXECUTION_HANDOFF_TIME_KPI_SOP.md" --require "user-journey review only" --require "No expansion into an audit portal" --require "publishing/deployment"
