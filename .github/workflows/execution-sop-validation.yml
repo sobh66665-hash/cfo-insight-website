@@ -1,0 +1,29 @@
+name: Execution Handover Timebox KPI SOP Validation
+on:
+  push:
+    branches: [main, "ops/**"]
+    paths:
+      - "governance/EXECUTION_HANDOFF_TIME_KPI_SOP.md"
+      - "scripts/validate_execution_sop.py"
+      - ".github/workflows/execution-sop-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "governance/EXECUTION_HANDOFF_TIME_KPI_SOP.md"
+      - "scripts/validate_execution_sop.py"
+      - ".github/workflows/execution-sop-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SOP structure and project boundaries
+        run: |
+          python scripts/validate_execution_sop.py --file "governance/EXECUTION_HANDOFF_TIME_KPI_SOP.md" --require "user-journey review only" --require "No expansion into an audit portal" --require "No publishing/deployment"
